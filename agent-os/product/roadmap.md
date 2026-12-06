@@ -9,7 +9,7 @@ Repo kısaltmaları: **Çatı** = `Auto-Follow` (ortak spec'ler `agent-os/specs/
 ## Aşama 1: Gereksinimler ve planlama
 
 1. [ ] Ölçülebilir başarı kriterlerinin belirlenmesi — Takip mesafesi ve toleransı, hedefin görüntüde tutulma oranı, uçtan uca gecikme, hedef kaybında beklenen davranış ve test koşulları sayısal olarak tanımlanır (Çatı). Doğrulama: her kriterin hangi testle ve hangi log verisiyle ölçüleceği yazılmış ve repo sorumlusu tarafından onaylanmış olur. `S`
-2. [ ] Hailo yazılım yığınının Pi OS Trixie üzerinde kurulumu, sürüm sabitleme ve doğrulama — Hailo AI Kit için gerekli yazılımın Raspberry Pi OS (Debian 13 Trixie, Python 3.13) ile uyumu araştırılır, kurulur ve Camera Module 3 görüntüsüyle örnek bir hazır model çalıştırılır (Vision). Doğrulama: bench'te Pi 5 üzerinde çıkarım çalışır, ölçülen FPS/gecikme kaydedilir ve sürümler `VERSIONS.md` / `Vision/requirements/` içine yazılır; uyumsuzluk varsa gerekçesiyle raporlanır. `M`
+2. [ ] Hailo yazılım yığınının Pi OS Trixie üzerinde kurulumu, sürüm sabitleme ve doğrulama — Hailo-8 (26 TOPS) için gerekli yazılımın Raspberry Pi OS (Debian 13 Trixie, Python 3.13) ile uyumu araştırılır, kurulur ve Camera Module 3 görüntüsüyle örnek bir hazır model çalıştırılır (Vision). Doğrulama: bench'te Pi 5 üzerinde çıkarım çalışır, ölçülen FPS/gecikme kaydedilir ve sürümler `VERSIONS.md` / `Vision/requirements/` içine yazılır; uyumsuzluk varsa gerekçesiyle raporlanır. `M`
 
 ## Aşama 2: Sistem mimarisi
 
@@ -46,7 +46,7 @@ Repo kısaltmaları: **Çatı** = `Auto-Follow` (ortak spec'ler `agent-os/specs/
 
 ## Aşama 7: Donanım entegrasyonu
 
-21. [ ] Eksik donanım kararları ve gerçek kütle — RC kumanda sistemi ve batarya seçilir, seçim gerekçeleri belgelenir; Pi 5, Hailo ve kamera dahil aracın gerçek kütlesi ölçülür ve simülasyon modeline yansıtılır (Çatı). Doğrulama: seçimler ve ölçülen kütle belgelenir; güncellenmiş modelle uçtan uca SITL senaryosu yeniden geçer. `S`
+21. [ ] Eksik donanım kararları ve gerçek kütle — RC kumanda sistemi, batarya ve Pi 5'in araçtaki güç beslemesi seçilir, seçim gerekçeleri belgelenir; Pi 5, Hailo ve kamera dahil aracın gerçek kütlesi ölçülür ve simülasyon modeline yansıtılır (Çatı). Doğrulama: seçimler ve ölçülen kütle belgelenir; güncellenmiş modelle uçtan uca SITL senaryosu yeniden geçer. `S`
 22. [ ] Donanım montajı ve temel uçuş — X500 V2 montajı, sensör kalibrasyonları ve RC failsafe ayarı yapılır; Pi 5, Hailo ve Camera Module 3 araca yerleştirilir (Autopilot). Doğrulama: takip modu kullanılmadan, güvenli alanda manuel/konum tutma uçuşu yapılır ve ULog kaydı incelenir. `M`
 23. [ ] Pi ↔ Pixhawk bench entegrasyonu — Gerçek Pixhawk 6C ile Pi 5 arasında seçilen haberleşme yöntemi kurulur; Hailo ile on-board algılama ve hedef vektörü gönderimi pervanesiz çalıştırılır (Vision). Doğrulama: pervaneler takılı değilken mesajlar PX4'te alınır, uçtan uca gecikme ve frekans ölçülür, veri kesintisinde mod davranışı gözlenir. `M`
 24. [ ] Yer istasyonuna görüntü aktarımı — Görüntü aktarımı için donanım ve yöntem seçilir, gerekçesiyle belgelenir ve uygulanır (Vision). Doğrulama: bench ve uçuşta görüntü ve takip bilgisi yer istasyonunda izlenir; gecikme ve kopma durumları ölçülür. `M`

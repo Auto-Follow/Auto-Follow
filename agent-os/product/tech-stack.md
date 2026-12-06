@@ -24,11 +24,15 @@ Son güncelleme: 2026-10-24
 | GPS | Holybro M8N | Kesin |
 | Telemetri radyosu | SiK Telemetry Radio V3, 915 MHz | Kesin |
 | Yardımcı bilgisayar | Raspberry Pi 5 | Kesin |
-| AI hızlandırıcı | Hailo AI Kit | Kesin (donanım) |
+| AI hızlandırıcı | Hailo-8 yapay zekâ hızlandırıcı, 26 TOPS (Pi 5 üzerinde). Model Hailo-8, 13 TOPS olan Hailo-8L değil | Kesin (donanım) |
 | Kamera | Raspberry Pi Camera Module 3 | Kesin (donanım) |
-| RC kumanda sistemi | — | Karar bekliyor |
-| Batarya | — | Karar bekliyor |
-| Görüntü aktarım donanımı (yer istasyonuna) | — | Karar bekliyor |
+| RC kumanda sistemi | FlySky FS-i6X verici (2.4 GHz, 10 kanal) + FlySky FS-iA10B alıcı | Kesin (donanım) |
+| Batarya | Leopard Power 4S LiPo, 14,8 V, 6200 mAh, 40C | Kesin (donanım) |
+| Raspberry Pi 5'in araçtaki güç beslemesi (bataryadan 5 V) | Aday: Mini560 5 V, 5 A buck regülatör (giriş 7–20 V). Pi 5 + Hailo-8 + kamera tahmini ~11 W normal, ~22 W en kötü durum (~4,5 A); modülün 5 A sınırına yakın. Hailo çıkarımı + CPU yükü altında `vcgencmd get_throttled` = `0x0` ve modül sıcaklığı ile test edilecek; yetmezse 5,1–5,2 V çıkışlı, ≥6 A UBEC | Karar bekliyor (test edilecek) |
+| TS832 vericinin beslemesi (bataryadan 12 V) | TS832 7–16 V ister (normal 12 V, ~220 mA); dolu 4S (16,8 V) sınırı aştığı için bataryaya doğrudan bağlanmaz, 12 V regülatör gerekir. Aday: Mini560 12 V. Besleme Pi'ninkinden ayrı tutulur; anten takılmadan güç verilmez | Karar bekliyor |
+| Görüntü aktarım donanımı (yer istasyonuna) | TS832 verici + RC832 alıcı seti: analog video, 5.8 GHz, 48 kanal, 600 mW | Kesin (donanım) |
+| RC832 alıcının yerdeki beslemesi (12 V) | RC832 12 V ister (en fazla ~200 mA; bazı kaynaklar 7,4–16 V). Yerde ayrı bir 12 V kaynak gerekir: 3S LiPo ya da 12 V adaptör; hangisi olacağı seçilmedi | Karar bekliyor |
+| Analog vericiye giden görüntü kaynağı | Raspberry Pi Camera Module 3 analog çıkış vermez; Pi 5'in kompozit video çıkışı mı, ayrı bir analog kamera mı kullanılacağı seçilmedi (madde 24) | Karar bekliyor |
 | Aracın gerçek kütlesi | Ölçülmedi; simülasyonda şimdilik standart X500 | Karar bekliyor (ölçülecek) |
 
 ## 2. Uçuş yazılımı (`Autopilot` reposu)
@@ -73,7 +77,7 @@ Son güncelleme: 2026-10-24
 
 | Bileşen | Seçim | Durum |
 |---|---|---|
-| Çıkarım donanımı | Hailo AI Kit (Pi 5 üzerinde) | Kesin (donanım) |
+| Çıkarım donanımı | Hailo-8, 26 TOPS (Pi 5 üzerinde) | Kesin (donanım) |
 | Hailo yazılım yığını (runtime, sürücü, Python paketleri) ve sürümleri | Pi OS Trixie / Python 3.13 uyumu doğrulanmadı, sürümler sabitlenmedi | Karar bekliyor / doğrulanacak |
 | İnsan algılama modeli | Önce hazır/deneme modeli (madde 7), sonra uçuş verisiyle ekibin eğittiği model (madde 28); hangisi olduğu seçilmedi | Karar bekliyor |
 | Model eğitimi | **Kapsamda:** uçuşlarda toplanan görüntülerden etiketlenen kendi veri setimizle eğitim (Aşama 8) | Kesin |
@@ -99,7 +103,7 @@ Son güncelleme: 2026-10-24
 |---|---|---|
 | Yer kontrol istasyonu | QGroundControl v5.1.4 (Stable_V5.1), x86_64 AppImage | Kesin |
 | Telemetri bağlantısı | SiK Telemetry Radio V3, 915 MHz | Kesin |
-| Görüntü aktarım yöntemi | Seçilmedi | Karar bekliyor |
+| Görüntü aktarım yöntemi | Analog video, 5.8 GHz (TS832 verici + RC832 alıcı) | Kesin (donanım) |
 | Görüntü ve takip bilgisinin yer istasyonunda gösterimi | Yöntem/araç seçilmedi | Karar bekliyor |
 
 ## 8. Log ve analiz

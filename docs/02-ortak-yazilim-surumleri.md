@@ -50,11 +50,14 @@ SD karta yazarken Raspberry Pi Imager'da listeden seçme; **"Use custom"** ile b
 | Gövde | Holybro **X500 V2** |
 | Uçuş kontrolcüsü | Holybro **Pixhawk 6C** |
 | Yardımcı bilgisayar | **Raspberry Pi 5** (Pixhawk'a bağlantı yöntemi henüz kesin değil; şu anki öngörü TELEM2 seri port — yol haritası madde 4'te kesinleşecek) |
-| Yapay zekâ hızlandırıcı | **Hailo** (Pi 5 üzerinde, PCIe). Takılı modül kendini **Hailo-8** olarak tanıtıyor (`hailortcli fw-control identify`); AI Kit (Hailo-8L) değil, ürün planındaki ad repo sorumlusunca düzeltilecek. Yazılım sürümü yukarıda (bölüm 2); Pi OS Trixie uyumu için ilk doğrulama 2026-12-05'te yapıldı (yol haritası madde 2; kayıt: Vision `agent-os/specs/2026-12-05-m02-hailo-kurulum/`). |
+| Yapay zekâ hızlandırıcı | **Hailo-8**, 26 TOPS (Pi 5 üzerinde, PCIe; 13 TOPS olan Hailo-8L değil). Takılı modül kendini **Hailo-8** olarak tanıtıyor (`hailortcli fw-control identify`). Yazılım sürümü yukarıda (bölüm 2); Pi OS Trixie uyumu için ilk doğrulama 2026-12-05'te yapıldı (yol haritası madde 2; kayıt: Vision `agent-os/specs/2026-12-05-m02-hailo-kurulum/`). |
 | Kamera | **Raspberry Pi Camera Module 3** |
 | Güç / GPS / telemetri | PM02 V3 güç modülü · Holybro M8N GPS · SiK Telemetry Radio V3 (915 MHz) |
 | Motor / ESC / pervane | Holybro 2216 KV920 · BLHeli S 20A ESC · 1045 pervane (4'er adet) |
-| Henüz seçilmedi | RC kumanda, batarya, yer istasyonuna görüntü aktarım donanımı |
+| RC kumanda | **FlySky FS-i6X** verici (2.4 GHz, 10 kanal) + **FlySky FS-iA10B** alıcı. Alıcının Pixhawk'a bağlantısı ve failsafe ayarı yol haritası madde 22'de yapılacak. |
+| Batarya | **Leopard Power 4S LiPo**, 14,8 V, 6200 mAh, 40C |
+| Görüntü aktarımı | **TS832** verici + **RC832** alıcı: analog video, 5.8 GHz, 48 kanal, 600 mW. Vericiye hangi görüntünün verileceği (Pi 5'in kompozit çıkışı ya da ayrı analog kamera) yol haritası madde 24'te seçilecek. |
+| Henüz seçilmedi | Raspberry Pi 5'in araçtaki güç beslemesi (bataryadan 5 V; aday Mini560 5 V, yük testi yapılacak) · TS832 vericinin beslemesi (bataryadan 12 V regülatör gerekli; aday Mini560 12 V) · RC832 alıcının yerdeki beslemesi (12 V, ~200 mA: 3S LiPo ya da 12 V adaptör) |
 | Pixhawk firmware | Autopilot reposundan derlenir: `make px4_fmu-v6c_default` (hazır PX4 firmware'i **yükleme**) |
 | Airframe | `SYS_AUTOSTART = 4019` (Holybro X500 V2) |
 
