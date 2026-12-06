@@ -3,7 +3,7 @@
 Projede herkesin bilgisayarında **aynı sürümler** olmalı. Farklı sürüm = "bende çalışıyor, sende çalışmıyor" sorunu.
 Hiçbir şeyi kendi başına güncelleme; güncelleme gerekiyorsa önce ekipçe konuşuyoruz.
 
-Son güncelleme: 24 Ekim 2026
+Son güncelleme: 5 Aralık 2026
 
 > Bu doküman ürün planındaki teknoloji yığınının ([`agent-os/product/tech-stack.md`](../agent-os/product/tech-stack.md)) **sade özetidir**; ikisi birbiriyle tutarlı tutulur. Tam sürüm listesi: `Autopilot/tez/env/VERSIONS.md` ve `Vision/requirements/`. Bir sürüm değişirse hepsi **aynı PR'da** güncellenir; bunu repo sorumlusu onaylar.
 
@@ -26,17 +26,19 @@ Son güncelleme: 24 Ekim 2026
 
 | Bileşen | Sürüm | Not |
 |---|---|---|
-| **İşletim sistemi** | **Raspberry Pi OS (64-bit), masaüstlü** — Debian 13 "Trixie" | İmaj: **`2026-09-15-raspios-trixie-arm64.img.xz`**. "Lite" (arayüzsüz), "Full" veya "Legacy/Bookworm" **değil**. |
-| İmaj doğrulama (sha256) | `61d95799550aac32788bb3cacc3d471dcc860f8053ce989dec4aecc388b799dd` | İndirdikten sonra kontrol et (aşağıda). |
+| **İşletim sistemi** | **Raspberry Pi OS (64-bit), masaüstlü** — Debian 13 "Trixie" | İmaj: **`2026-12-05-raspios-trixie-arm64.img.xz`**. "Lite" (arayüzsüz), "Full" veya "Legacy/Bookworm" **değil**. |
+| İmaj doğrulama (sha256) | `0b5d3ac0d6119826ea196635b6a79a155ebe54fed1196519cc03093e67bd2f5a` | İndirdikten sonra kontrol et (aşağıda). |
 | **Python** | **3.13** (Trixie ile gelir: 3.13.5) | Laptoptaki 3.12'den farklı; Vision kodu ikisinde de çalışacak şekilde yazılır. |
-| **Vision Python paketleri** | NumPy 2.4.6 · OpenCV (headless) 5.0.0.93 · pymavlink 2.4.50 · pyserial 3.5 · PyYAML 6.0.3 | Vision reposundaki `requirements/pi.txt` ile kurulur. |
-| Pi kamera kütüphanesi | picamera2 | `sudo apt install python3-picamera2` (pip ile değil). |
+| Çekirdek | **6.18.65** (imajla gelir) | `apt-mark hold` ile dondurulur: Hailo sürücüsü bu çekirdeğe kurulu. `sudo apt full-upgrade` **yapma**. |
+| **Vision Python paketleri** | NumPy 2.4.6 · OpenCV (headless) 5.0.0.93 · pymavlink 2.4.50 · pyserial 3.5 · PyYAML 6.0.3 | Vision reposundaki `requirements/pi.txt` ile, repo içindeki `.venv`'e kurulur. Sistemde apt'den gelen NumPy 2.2.4 ve OpenCV 4.10 da vardır; Vision kodu **her zaman venv ile** çalıştırılır, böylece pip sürümleri kullanılır. |
+| Pi kamera kütüphanesi | picamera2 0.3.39-1 · rpicam-apps 1.15.0 | İmajla gelir (apt; pip ile değil). |
+| **Hailo yazılımı** | **hailo-all 5.1.1** — HailoRT, sürücü ve firmware **4.23.0** · Python API `hailo_platform` 4.23.0 · TAPPAS 5.1.0 | `sudo apt install hailo-all` (Raspberry Pi deposu), sonra `apt-mark hold`. Komutlar: Vision `README.md` → "Raspberry Pi 5". |
 
 **Pi imajını indirme ve doğrulama (laptopta):**
 ```bash
 cd ~/Downloads
-wget https://downloads.raspberrypi.com/raspios_arm64/images/raspios_arm64-2026-09-15/2026-09-15-raspios-trixie-arm64.img.xz
-echo "61d95799550aac32788bb3cacc3d471dcc860f8053ce989dec4aecc388b799dd  2026-09-15-raspios-trixie-arm64.img.xz" | sha256sum -c
+wget https://downloads.raspberrypi.com/raspios_arm64/images/raspios_arm64-2026-12-05/2026-12-05-raspios-trixie-arm64.img.xz
+echo "0b5d3ac0d6119826ea196635b6a79a155ebe54fed1196519cc03093e67bd2f5a  2026-12-05-raspios-trixie-arm64.img.xz" | sha256sum -c
 # "OK" görmelisin
 ```
 SD karta yazarken Raspberry Pi Imager'da listeden seçme; **"Use custom"** ile bu indirdiğin dosyayı seç. Böylece herkes birebir aynı imajı kurar.
@@ -48,7 +50,7 @@ SD karta yazarken Raspberry Pi Imager'da listeden seçme; **"Use custom"** ile b
 | Gövde | Holybro **X500 V2** |
 | Uçuş kontrolcüsü | Holybro **Pixhawk 6C** |
 | Yardımcı bilgisayar | **Raspberry Pi 5** (Pixhawk'a bağlantı yöntemi henüz kesin değil; şu anki öngörü TELEM2 seri port — yol haritası madde 4'te kesinleşecek) |
-| Yapay zekâ hızlandırıcı | **Hailo-8**, 26 TOPS (Pi 5 üzerinde; 13 TOPS olan Hailo-8L değil). Yazılımı ve sürümü **henüz sabitlenmedi**; Pi OS Trixie uyumu yol haritası madde 2'de doğrulanacak. O zamana kadar Hailo için kendi başına paket kurma. |
+| Yapay zekâ hızlandırıcı | **Hailo-8**, 26 TOPS (Pi 5 üzerinde, PCIe; 13 TOPS olan Hailo-8L değil). Takılı modül kendini **Hailo-8** olarak tanıtıyor (`hailortcli fw-control identify`). Yazılım sürümü yukarıda (bölüm 2); Pi OS Trixie uyumu için ilk doğrulama 2026-12-05'te yapıldı (yol haritası madde 2; kayıt: Vision `agent-os/specs/2026-12-05-m02-hailo-kurulum/`). |
 | Kamera | **Raspberry Pi Camera Module 3** |
 | Güç / GPS / telemetri | PM02 V3 güç modülü · Holybro M8N GPS · SiK Telemetry Radio V3 (915 MHz) |
 | Motor / ESC / pervane | Holybro 2216 KV920 · BLHeli S 20A ESC · 1045 pervane (4'er adet) |
@@ -122,6 +124,9 @@ grep ^version ~/agent-os/config.yml                # version: 2.1.1
 cat /etc/os-release | grep PRETTY    # Debian GNU/Linux 13 (trixie)
 uname -m                             # aarch64
 python3 -V                           # Python 3.13.x
+uname -r                             # 6.18.65+rpt-rpi-2712
+hailortcli fw-control identify       # Firmware Version: 4.23.0 ... Board Name: Hailo-8
+apt-mark showhold | grep -c .        # 19 (çekirdek + Hailo paketleri)
 ```
 
 Bir satır farklı çıkarsa **kendin düzeltmeye çalışma**, çıktıyı gruba at.
@@ -135,6 +140,7 @@ Bir satır farklı çıkarsa **kendin düzeltmeye çalışma**, çıktıyı grub
 - ❌ `pip install --upgrade ...` ile paket yükseltmek
 - ❌ PX4'ü GitHub'daki orijinal PX4 reposundan klonlamak — **sadece** `Auto-Follow/Autopilot` kullan
 - ❌ Agent OS'u resmi sitesindeki komutla kurmak (o komut v3 kurar) — çatı repodaki `./kurulum.sh` kullanılır
-- ❌ Hailo için internetteki rehberlerden "en güncel" paketleri kurmak — sürüm yol haritası madde 2'de belirlenip buraya yazılacak
+- ❌ Hailo için internetteki rehberlerden "en güncel" paketleri veya pip ile `hailort` kurmak — yalnızca bölüm 2'deki `hailo-all` 5.1.1
+- ❌ Pi'de `sudo apt full-upgrade` / çekirdek güncellemek — Hailo sürücüsü çalışmaz hâle gelir
 - ❌ Pi'ye Raspberry Pi Imager listesinden "en güncel" sürümü yazmak — **sadece** yukarıdaki imaj dosyası
 - ❌ Pixhawk'a QGroundControl'ün sunduğu hazır PX4 firmware'ini yüklemek — firmware Autopilot reposundan derlenir
