@@ -29,7 +29,8 @@ Son güncelleme: 2026-10-24
 | RC kumanda sistemi | FlySky FS-i6X verici (2.4 GHz, 10 kanal) + FlySky FS-iA10B alıcı | Kesin (donanım) |
 | Batarya | Leopard Power 4S LiPo, 14,8 V, 6200 mAh, 40C | Kesin (donanım) |
 | Raspberry Pi 5'in araçtaki güç beslemesi (bataryadan 5 V) | — | Karar bekliyor |
-| Görüntü aktarım donanımı (yer istasyonuna) | — | Karar bekliyor |
+| Görüntü aktarım donanımı (yer istasyonuna) | TS832 verici + RC832 alıcı seti: analog video, 5.8 GHz, 48 kanal, 600 mW | Kesin (donanım) |
+| Analog vericiye giden görüntü kaynağı | Raspberry Pi Camera Module 3 analog çıkış vermez; Pi 5'in kompozit video çıkışı mı, ayrı bir analog kamera mı kullanılacağı seçilmedi (madde 24) | Karar bekliyor |
 | Aracın gerçek kütlesi | Ölçülmedi; simülasyonda şimdilik standart X500 | Karar bekliyor (ölçülecek) |
 
 ## 2. Uçuş yazılımı (`Autopilot` reposu)
@@ -100,7 +101,7 @@ Son güncelleme: 2026-10-24
 |---|---|---|
 | Yer kontrol istasyonu | QGroundControl v5.1.4 (Stable_V5.1), x86_64 AppImage | Kesin |
 | Telemetri bağlantısı | SiK Telemetry Radio V3, 915 MHz | Kesin |
-| Görüntü aktarım yöntemi | Seçilmedi | Karar bekliyor |
+| Görüntü aktarım yöntemi | Analog video, 5.8 GHz (TS832 verici + RC832 alıcı) | Kesin (donanım) |
 | Görüntü ve takip bilgisinin yer istasyonunda gösterimi | Yöntem/araç seçilmedi | Karar bekliyor |
 
 ## 8. Log ve analiz

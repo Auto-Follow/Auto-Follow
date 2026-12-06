@@ -529,6 +529,11 @@ Tüm görevler: [issue listesi](https://github.com/Auto-Follow/Auto-Follow/issue
 - [ ] Pixhawk 6C'de yer açmak (kullanılmayan PX4 modüllerini kapatan özel kart ayarı); ilk PX4 modülünden önce
 - [ ] Bu rehberin ekip ile birlikte gözden geçirilmesi
 
+### 2026-12-06: Görüntü aktarım donanımı belli oldu
+- Yer istasyonuna görüntü aktarımı: **TS832** verici + **RC832** alıcı seti (analog video, 5.8 GHz, 48 kanal, 600 mW).
+- Dikkat: Raspberry Pi Camera Module 3 analog görüntü vermez. Vericiye Pi 5'in kompozit video çıkışı mı, ayrı bir analog kamera mı bağlanacağı yol haritası madde 24'te seçilecek.
+- Hâlâ açık olan donanım konuları: Raspberry Pi 5'in araçtaki güç beslemesi (bataryadan 5 V), aracın gerçek kütlesi.
+
 ### 2026-11-22: RC kumanda ve batarya belli oldu
 - RC kumanda sistemi: **FlySky FS-i6X** verici (2.4 GHz, 10 kanal) + **FlySky FS-iA10B** alıcı (yol haritası madde 21'in bir parçası).
 - Batarya: **Leopard Power 4S LiPo**, 14,8 V, 6200 mAh, 40C (yine madde 21).
