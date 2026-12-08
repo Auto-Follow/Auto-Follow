@@ -185,7 +185,7 @@ Bütün uçlar `127.0.0.1` üzerindedir; Pi'de ve SITL laptopunda aynıdır.
 | 7 | `cekim_us` | µs | tam sayı 0 … 999 999 | NaN (aynı koşul) | Aynı zamanın saniye altı kalanı. PX4'te çekim zamanı [µs] = `cekim_s` × 1 000 000 + `cekim_us` |
 | 8 | `yas_ms` | ms | ≥ 0 | NaN (yalnız karesiz `durum = 2` mesajında) | Çekimden gönderime geçen süre (Pi'nin tekdüze saatiyle). Yedek zaman bilgisi |
 | 9 | `algilama_ms` | ms | 0 … `yas_ms` | NaN (aynı koşul) | Çekimden algılamanın bitişine geçen süre. Ara zaman damgası |
-| 10 | `tilt_rad` | rad | −π/2 … +π/2 | olamaz | Kamera tilt montaj açısı; işaret kuralı aşağıda |
+| 10 | `tilt_deg` | derece | −90 … +90 | olamaz | Kamera tilt montaj açısı; işaret kuralı aşağıda |
 | 11 | `brg_x` | — | −1 … 1 | NaN (`durum ≠ 1`) | Kişi doğrultusu, body FRD birim vektör, x (ileri) |
 | 12 | `brg_y` | — | −1 … 1 | NaN (`durum ≠ 1`) | y (sağ) |
 | 13 | `brg_z` | — | −1 … 1 | NaN (`durum ≠ 1`) | z (aşağı) |
@@ -201,7 +201,7 @@ Bütün uçlar `127.0.0.1` üzerindedir; Pi'de ve SITL laptopunda aynıdır.
 - **Bearing (Karar (öneri kabul)):** m10'un `pikselden_govde_dogrultusu` çıktısı; montaj açısı Pi'de uygulanmış, attitude kullanılmamış, normu 1. Piksel sapması gönderilmez.
 - **Çekim zamanının bölünmesi (Öneri Ö3):** PX4 saati açılıştan beri geçen mikrosaniyedir; tek float32'ye sığmaz (16,7 s'den sonra µs hassasiyeti kaybolur). İki alana bölünce iki parça da 2²⁴'ün altında kalır ve hatasız taşınır.
 - **Ara zaman damgaları (Karar):** çekim t0, algılama bitti t1 = t0 + `algilama_ms`, gönderim t2 = t0 + `yas_ms`.
-- **Tilt (Öneri Ö5):** Vision kamera profilindeki `montaj.pitch` değeri **aynen** gönderilir: radyan, body FRD y ekseni etrafında, **pozitif = optik eksen yukarı, aşağı eğik kamera negatif**. Örnek: 35° aşağı = −0,610865 rad (Vision `origin/ozellik/m10-piksel-body-frame`: `config/kamera/sitl.yaml`, `src/vision/kamera_modeli.py:173-174`). Roll ve yaw montajı gönderilmez (**Karar**: yalnız tilt). PX4 açıyı log ve kontrol için alır; bearing yine Pi'de düzeltilmiş gelir.
+- **Tilt (Karar, 2026-12-08):** Açı **derece** olarak gönderilir (radyan değil): body FRD y ekseni etrafında, **pozitif = optik eksen yukarı, aşağı eğik kamera negatif**. Örnek: 35° aşağı = −35,0. Vision kamera profilindeki `montaj.pitch` bugün radyandır; Vision tarafı dereceye geçirilir (Bölüm 9, uyarlanacaklar). Kaynak (Vision `origin/ozellik/m10-piksel-body-frame`: `config/kamera/sitl.yaml`, `src/vision/kamera_modeli.py:173-174`). Roll ve yaw montajı gönderilmez (**Karar**: yalnız tilt). PX4 açıyı log ve kontrol için alır; bearing yine Pi'de düzeltilmiş gelir.
 - **Kutu (Öneri Ö6):** OpenCV piksel kuralı; orijin görüntünün **sol üst** köşesi, u sağa, v aşağı. (`u0`, `v0`) kutunun sol üst, (`u1`, `v1`) sağ alt köşesi. Değer = piksel / kamera profilindeki tam kare boyutu (u için genişlik, v için yükseklik), 0–1'e kırpılır; `u0 < u1`, `v0 < v1`. PX4 kutu ve güveni yalnız loglar, doğrulamaz; Vision göndermeden önce doğrular.
 - **Alan sırası (Karar):** her zaman dolu alanlar başta (0–10), "değer yok" olabilenler sonra, ileride kullanılacak yuva en sonda.
 
@@ -575,7 +575,7 @@ Aynı örnek mesajlar iki repoda sınanır: Vision'da pytest (alanlardan pakete 
 
 | Vektör | İçerik | Beklenen |
 |---|---|---|
-| TV1 | Geçerli: `durum = 1`, bearing (0,8; 0; 0,6), tilt −0,610865, saat eşlenmiş | Kabul (0); paket 112 bayt |
+| TV1 | Geçerli: `durum = 1`, bearing (0,8; 0; 0,6), tilt −35,0, saat eşlenmiş | Kabul (0); paket 112 bayt |
 | TV2 | Kişi yok: `durum = 0`, bearing / güven / kutu NaN | Kod 6; kişi kayıp hemen |
 | TV3 | Karesiz geçersiz: `durum = 2`, zaman alanları NaN | Kod 11 |
 | TV4 | Saat eşlenmemiş: `saat_eslendi = 0`, çekim zamanı NaN, `yas_ms = 60` | Kabul; gecikme yöntemi 1 |
@@ -627,7 +627,7 @@ Aynı örnek mesajlar iki repoda sınanır: Vision'da pytest (alanlardan pakete 
 | Geçici gönderici ve SITL bağlantısı; bozuk veri birim testleri (3.12, spec Bölüm 11) | Evet | Bölüm 2.3 (uç 14601), 7.2 (ortak vektörler) |
 | Vision ile girdi biçimi anlaşması (Bölüm 10, "ICD" satırı) | Evet | Bölüm 3 |
 | Eksen eşlemesi m10 ile (V6) | Varsayım | Bölüm 10 (m03'e kadar) |
-| Kamera eğiminin kaynağı (Bölüm 10, "m06" satırı) | Evet | `KISI_BRG.tilt_rad`; kullanımı **A6** |
+| Kamera eğiminin kaynağı (Bölüm 10, "m06" satırı) | Evet | `KISI_BRG.tilt_deg`; kullanımı **A6** |
 
 ### 8.2 m24-osd istekleri (Vision `origin/ozellik/m24-osd`, `planning/grill-me-notlari.md`, "ICD için" bölümü)
 
@@ -670,8 +670,9 @@ ICD bir standarttır; mevcut mesajlaşma buna göre yeniden yazılır. Her uyarl
 | aynı | `src/modules/mavlink/` (3 dosya, Bölüm 4.3), `tez/pin/allowed-paths.txt` talebi | Takip durumu stream'i; kilit listesi talebine mavlink yolları eklenir; flash ölçümü | Yusuf Kurt; onay repo sorumlusu |
 | aynı | `tez/sitl/af_los_gonder.py` | Ad ve düzen ICD'ye göre; router ucu 14601; ortak test vektörleri | Yusuf Kurt (D9) |
 | aynı | `AF_*` parametre adları ve spec ifadeleri | `terimler.md`'ye göre gözden geçirme | Yusuf Kurt (D9) |
-| aynı | m15 `spec.md` Varsayım V1 | "FC montaj açısını bilmez" **artık geçerli değil**: tilt açısı her mesajda geliyor (`tilt_rad`). V2 (taşıma) ve Açık A5 bu ICD ile kapanır | Yusuf Kurt (D9) |
+| aynı | m15 `spec.md` Varsayım V1 | "FC montaj açısını bilmez" **artık geçerli değil**: tilt açısı her mesajda geliyor (`tilt_deg`, derece). V2 (taşıma) ve Açık A5 bu ICD ile kapanır | Yusuf Kurt (D9) |
 | Vision `ozellik/m10-piksel-body-frame` | `src/vision/gorus_dogrultusu.py` (1 yer), `tests/test_kamera_profili.py` (3 yer), spec ifadeleri | Eski terimler → kişi doğrultusu; docstring'deki ICD atfı bu dokümana | Yusuf Emre Ortatepe (D9) |
+| aynı | Kamera profili (`config/kamera/*.yaml` → `montaj.pitch`) ve onu okuyan kod/testler | Tilt açısı **radyan yerine derece** tutulur ve `KISI_BRG.tilt_deg` olarak derece gönderilir (Karar, 2026-12-08). İç hesaplarda radyana çevirme kod içinde yapılır; işaret kuralı değişmez | Yusuf Emre Ortatepe (D9) |
 | Vision `origin/ozellik/m24-osd` | Spec'in Varsayımlar bölümü | ICD'ye göre: ayrı program + uç 14602, `TAKIP_DRM` alanları, HEARTBEAT yöntemi, eski terimler | Yusuf Kurt (D9) |
 | Çatı `agent-os-profilleri/auto-follow/standards/python/companion.md` | "MAVLink bağlantısı" satırı | `udp:127.0.0.1:14540 ↔ /dev/ttyAMA0` yerine router uçları (Bölüm 2.3) | Repo sorumlusu |
 | Autopilot ve Vision (derlenmiş standartlar) | `agent-os/standards/` | `terimler.md`, `haberlesme.md` ve güncellenen `companion.md` alt repolara derlenir (`kurulum/agent-os-derle.sh`) | Repo sorumlusu |
@@ -686,7 +687,7 @@ m03 (frame ortak spec'i) yazılana kadar geçerlidir; m03 yazılınca ICD ona g�
 | V1 | Body frame PX4 FRD'dir (x ileri, y sağ, z aşağı). Bearing'in orijini body orijinidir; kamera ile gövde arasındaki öteleme ihmal edilir (m10 ile aynı) |
 | V2 | Birimler SI'dır. Süreler ms, çekim ve varış zamanının kalan kısmı µs (float32'ye sığması için) |
 | V3 | Güven skoru 0–1. Kutu tam kare boyutuna göre normalize, 0–1; orijin sol üst (Bölüm 3.2) |
-| V4 | Tilt açısı radyan; pozitif = optik eksen yukarı (m10 kuralı) |
+| V4 | Tilt açısı derece; pozitif = optik eksen yukarı (m10 kuralı) |
 | V5 | NED yalnız `TAKIP_DRM`'deki vektör için kullanılır: PX4 yerel konum frame'i (x kuzey, y doğu, z aşağı) |
 | V6 | Piksel kuralı OpenCV'dir (orijin sol üst, u sağa, v aşağı) |
 
@@ -699,7 +700,7 @@ m03 (frame ortak spec'i) yazılana kadar geçerlidir; m03 yazılınca ICD ona g�
 | A3 | Pi bağlı değilken takip moduna geçişin engellenmesi | m15 / m16 |
 | A4 | Pi log dosyasının biçimi | m17 |
 | A5 | Debug frame parametresinin adı | m15 / m24 |
-| A6 | PX4'ün `tilt_rad`'ı kontrolde nasıl kullanacağı (ör. takip açısı parametresinin yerine) | m13 / m15 |
+| A6 | PX4'ün `tilt_deg`'i kontrolde nasıl kullanacağı (ör. takip açısı parametresinin yerine) | m13 / m15 |
 | D1 | Pi 5'te UART, pinler, `config.txt` ayarı, 921600 baud | m23 |
 | D2 | TELEM2 pin 1 / 4 / 5 sırası | Holybro pin şeması, m23 |
 | D3 | mavlink-router: Trixie'de derleme, ayar yazımı, yerel uçlar arası iletim, çıkış süzgeci, kararlılık | Bu spec'in görevi |
@@ -729,7 +730,7 @@ m03 (frame ortak spec'i) yazılana kadar geçerlidir; m03 yazılınca ICD ona g�
 
 **m10 piksel → body frame (Vision `origin/ozellik/m10-piksel-body-frame`)**
 - `pikselden_govde_dogrultusu` çıktısı `brg_x/y/z`'nin doğrudan kaynağıdır; `None` sonucu `durum = 2`'ye karşılık gelir.
-- Kamera profili YAML'ındaki `montaj.pitch` `tilt_rad`'ın, `genislik` / `yukseklik` kutu normalizasyonunun kaynağıdır.
+- Kamera profili YAML'ındaki `montaj.pitch` `tilt_deg`'in, `genislik` / `yukseklik` kutu normalizasyonunun kaynağıdır.
 
 **m24-osd ihtiyaç listesi (Vision `origin/ozellik/m24-osd`)**
 - Akış tablosunun ve `TAKIP_DRM` alanlarının içeriğini belirledi; darboğaz hesabı Bölüm 4.1'in girdisidir.
@@ -758,7 +759,7 @@ m03 (frame ortak spec'i) yazılana kadar geçerlidir; m03 yazılınca ICD ona g�
 | Ö2 | `KISI_BRG` alan düzeni: 20 alan, sürüm ilk alanda, `pi_durum` dahil; paket 112 bayt | 3.2 |
 | Ö3 | Mutlak çekim zamanı iki alanda: tam saniye + mikrosaniye kalanı | 3.2 |
 | Ö4 | `sira_no` 0 … 16 777 215, modüler "ileri" kuralı; `oturum_no` 1 … 16 777 215 | 3.2, 6.3 |
-| Ö5 | Tilt: radyan, m10'daki `montaj.pitch` aynen (aşağı eğik = negatif) | 3.2 |
+| Ö5 | ~~Tilt: radyan~~ → **Karar (2026-12-08): derece**, aşağı eğik = negatif; Vision tarafı uyarlanır | 3.2 |
 | Ö6 | Kutu: orijin sol üst; (`u0`, `v0`) sol üst, (`u1`, `v1`) sağ alt; tam kare boyutuna bölünür | 3.2 |
 | Ö7 | Kimlikler (sysid 1; compid 191 / 157 / 155 / 25) ve UDP uçları 14601–14604; router program uçlarına kendisi gönderir | 2.3, 2.4 |
 | Ö8 | Akış hızları (`ATTITUDE` 50, `GLOBAL_POSITION_INT` 10, `LOCAL_POSITION_NED` 10, `RC_CHANNELS` 5 Hz) ve kapatılan akışlar listesi | 4.1 |
