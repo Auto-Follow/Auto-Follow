@@ -509,7 +509,7 @@ Kontroller bu sırayla yapılır; ilk başarısız olan mesajı attırır, neden
 | 5 | `durum = 2` | 11 |
 | 6 | `durum = 0` (bozuk veri değil; kişi kayıp başlar) | 6 |
 | 7 | `durum = 1`: bearing ve `yas_ms` sonlu; `saat_eslendi = 1` ise çekim zamanı sonlu | 2 |
-| 8 | `durum = 1`: bearing normu 1'den en fazla 1e-3 sapıyor | 3 |
+| 8 | `durum = 1`: bearing normu 1'den en fazla 0,1 sapıyor (PX4 parametresi `AF_NORM_TOL`, m15'teki değer) | 3 |
 | 9 | Gerçek yaş < 0,5 s | 5 |
 | 10 | Takip modülünün kendi kontrolleri (yerel konum, aşağı bakış açısı, menzil; m15) | 7, 8, 9 |
 
@@ -517,7 +517,7 @@ Kontroller bu sırayla yapılır; ilk başarısız olan mesajı attırır, neden
 - `oturum_no` son kabul edilenden farklıysa: Pi yeniden başlamıştır; sıra karşılaştırması yapılmaz, mesaj yeni oturumun ilki sayılır.
 - Aynı oturumda: fark = (yeni `sira_no` − önceki) mod 16 777 216. **1 ≤ fark < 8 388 608 ise ileri** (kabul; fark − 1 kayıp mesaj sayısıdır). Aksi hâlde tekrar ya da geri giden mesajdır, atılır. Bu kural 16 777 215 → 0 dönüşünü de doğru sayar (30 Hz'te ≈ 155 saatte bir).
 - "Önceki", 1–4. kontrolleri geçen son mesajın numarasıdır (m15'teki kural korunur).
-- Norm toleransı kararda 1e-3'tür; m15'teki `AF_NORM_TOL` varsayılanı (0,1) ve alt sınırı (0,01) buna göre uyarlanır. m15'teki "0,5 s sessizlikten sonra sıra numarasını unut" kuralı oturum numarası geldiği için gereksizdir, kaldırılması önerilir (**Öneri Ö15**; Bölüm 9).
+- **Norm toleransı (Karar, 2026-12-08):** m15'teki değer geçerlidir: `AF_NORM_TOL` varsayılanı 0,1 (0,9–1,1 arası kabul), alt sınırı 0,01; m15'te değişiklik gerekmez. İlk öneri olan 1e-3 fazla dar bulundu: Pi vektörü normalize ederek gönderir (float32 hatası ≈ 1e-7), bu kadar sapma beklenmez; gelirse de küçük bir sapma yüzünden mesaj reddedilmesin. Tolerans yalnız bozuk veriyi yakalamak içindir. m15'teki "0,5 s sessizlikten sonra sıra numarasını unut" kuralı oturum numarası geldiği için gereksizdir, kaldırılması önerilir (**Öneri Ö15**; Bölüm 9).
 
 ### 6.4 Açılış sırası (Karar (öneri kabul))
 
@@ -584,7 +584,7 @@ Aynı örnek mesajlar iki repoda sınanır: Vision'da pytest (alanlardan pakete 
 | TV7 | Aynı oturumda `sira_no` tekrar / geri | Kod 4 |
 | TV8 | `icd_surum = 2` | Kod 10 |
 | TV9 | `durum = 1` ama `brg_y` NaN | Kod 2 |
-| TV10 | Bearing normu 1,01 | Kod 3 |
+| TV10 | Bearing normu 1,2 (tolerans 0,1'in dışında) | Kod 3 |
 | TV11 | `yas_ms = 600` | Kod 5 |
 | TV12 | Çekim zamanı bölme: 12 345,678901 s → `cekim_s = 12345`, `cekim_us = 678901` | Geri birleştirme hatasız |
 | TV13 | `TAKIP_DRM` örneği: TAKIP, bütün alanlar dolu | Pi tarafı çözümleme; paket 124 bayt |
@@ -665,7 +665,7 @@ ICD bir standarttır; mevcut mesajlaşma buna göre yeniden yazılır. Her uyarl
 | Repo / dal | Dosya | Ne değişecek | Sorumlu |
 |---|---|---|---|
 | Autopilot `ozellik/m06-sim-ortami` | `TEZ_LOS` / `DEBUG_VECT` göndericisi; `--takip tez_los` seçeneği; CSV sütunları `los_govde_*`, `hedef_kutu_*`; `EKIP_ICIN_OZET.md` | Gönderici `KISI_BRG` düzenine geçer; bağlantı 14540 yerine router ucu 14601; eski adlar `terimler.md`'ye göre değişir | Ahmet Kazal (D9) |
-| Autopilot `ozellik/m15-takip-kodu` | `src/modules/auto_follow/*` | Girdi: `AF_LOS` düzeni → Bölüm 3.2; `array_id`, sürüm, oturum, başa dönme, `durum` 0/1/2, mutlak çekim zamanı; norm toleransı 1e-3 (`AF_NORM_TOL` varsayılanı ve alt sınırı); "sessizlikte sıra unutma" kuralı (Ö15) | Yusuf Kurt (D9) |
+| Autopilot `ozellik/m15-takip-kodu` | `src/modules/auto_follow/*` | Girdi: `AF_LOS` düzeni → Bölüm 3.2; `array_id`, sürüm, oturum, başa dönme, `durum` 0/1/2, mutlak çekim zamanı; "sessizlikte sıra unutma" kuralı (Ö15) | Yusuf Kurt (D9) |
 | aynı | `msg/AutoFollowStatus.msg`, `log-sozlugu.md`, `tez/analiz/af_log_analiz.py` | Yeni alanlar (Bölüm 4.2) ve eski adlar: `los_*`, `target_*`, `CHECK_NO_TARGET` vb. → `terimler.md`'ye uygun adlar; kod 10 ve 11 | Yusuf Kurt (D9) |
 | aynı | `src/modules/mavlink/` (3 dosya, Bölüm 4.3), `tez/pin/allowed-paths.txt` talebi | Takip durumu stream'i; kilit listesi talebine mavlink yolları eklenir; flash ölçümü | Yusuf Kurt; onay repo sorumlusu |
 | aynı | `tez/sitl/af_los_gonder.py` | Ad ve düzen ICD'ye göre; router ucu 14601; ortak test vektörleri | Yusuf Kurt (D9) |
@@ -769,7 +769,7 @@ m03 (frame ortak spec'i) yazılana kadar geçerlidir; m03 yazılınca ICD ona g�
 | Ö12 | `TAKIP_DRM` alan düzeni: 23 alan; `kontrol_sonuc` kodları (10 ve 11 yeni); paket 124 bayt | 4.2 |
 | Ö13 | Zaman eşleme sayıları: Pi sorusu 10 Hz; gidiş-dönüş ≤ 20 ms; en az 10 cevap; 5 s tazelik; 100 ms tutarlılık eşiği | 5.2–5.4 |
 | Ö14 | Pi tarafı süreler: yaş > 500 ms → `durum = 2`; 0,2 s karesiz → karesiz `durum = 2` mesajı | 6.2 |
-| Ö15 | m15 uyarlaması: norm toleransı 1e-3'e iner; "sessizlikte sıra unutma" kuralı kaldırılır | 6.3, 9 |
+| Ö15 | m15 uyarlaması: "sessizlikte sıra unutma" kuralı kaldırılır. ~~Norm toleransı 1e-3~~ → **Karar (2026-12-08): m15'teki 0,1 kalır** | 6.3, 9 |
 | Ö16 | Yasak listesine `SYSTEM_TIME` ve "listede olmayan her şey" eklenir; router'da çıkış süzgeci | 6.6 |
 | Ö17 | mavlink-router v4, kaynaktan derleme; laptop ve Pi'de aynı sürüm | 7.4 |
 | Ö18 | OSD ve kayıt programları heartbeat göndermez | 2.4 |

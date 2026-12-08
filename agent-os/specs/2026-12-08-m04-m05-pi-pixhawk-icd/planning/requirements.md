@@ -335,3 +335,9 @@ Gereksinimler gözden geçirilirken eksik kalan sekiz konu repo sorumlusuna soru
 
 Write-spec'te belirlenecek teknik ayrıntılar (repo sorumlusu spec'te görüp onaylar): yalnız MAVLink 2, imzalama yok; kimlik tablosu (sysid/compid); kutu koordinatının başlangıç noktası ve tilt açısının işareti; mutlak zamanın float32 dizisinde taşınması; sıra numarasının üst sınırı ve başa dönme kuralı; kesin alan indeksleri, mesaj adları, `MAV_1_RATE` hesabı.
 
+#### Spec aşamasında değişen kararlar (2026-12-08)
+
+- **Norm toleransı:** yukarıdaki "bearing normu 1'den 1e-3'ten fazla sapıyorsa" ifadesi geçersizdir. **Karar:** m15'teki `AF_NORM_TOL` (varsayılan 0,1) geçerlidir; tolerans dar tutulmaz, küçük sapma mesaj reddine yol açmaz.
+- **Tilt açısı:** radyan değil **derece** gönderilir (**Karar**). Vision kamera profili dereceye geçirilir (uyarlanacaklar listesi).
+- **Kaynak kodla düzeltilen bilgiler:** `debug_array` varsayılan olarak loglanmaz (yalnız `SDLOG_PROFILE` Debug biti açıkken); HEARTBEAT hızı `SET_MESSAGE_INTERVAL` ile değiştirilemez (PX4 reddeder). Ayrıntı `spec.md`'de.
+
