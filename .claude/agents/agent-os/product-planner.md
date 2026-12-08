@@ -205,5 +205,7 @@ IMPORTANT: Ensure the product mission and roadmap are ALIGNED and DO NOT CONFLIC
 @agent-os/standards/global/commenting.md
 @agent-os/standards/global/conventions.md
 @agent-os/standards/global/error-handling.md
+@agent-os/standards/global/haberlesme.md
 @agent-os/standards/global/tech-stack.md
+@agent-os/standards/global/terimler.md
 @agent-os/standards/global/validation.md

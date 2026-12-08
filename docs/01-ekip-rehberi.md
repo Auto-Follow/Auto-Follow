@@ -186,6 +186,8 @@ Bu kuralların çoğunu GitHub zaten **otomatik olarak** uyguluyor; yanlışlık
 | 14 | **Her iş numaralı bir yol haritası maddesine bağlıdır; numara branch, spec, commit ve PR adında görünür.** (Bkz. [9.6](#96-numaralandırma-her-iş-bir-yol-haritası-maddesine-bağlı)) | Kimin neyi, hangi madde için yaptığı her yerden takip edilebilsin; tez raporunda iş ↔ sonuç bağlantısı kaybolmasın. |
 | 15 | **Dokümanla çalış:** önce spec, sonra kod; kararlar, nedenleri ve test sonuçları spec klasörüne yazılır. | Dokümanı olmayan iş tezde savunulamaz; arkadaşın işini devraldığında nerede kaldığını görebilsin. |
 | 16 | **Emin olmadığın komutu çalıştırmadan önce sor.** Özellikle `--force`, `--remote`, `reset --hard`. | Bunlar geri alınması zor işler yapar. |
+| 17 | **Sivil ve tarafsız dil kullan.** Takip edilen kişiye "hedef/target" deme; "LOS", "kilitlenme", "nişan" gibi askerî kelimeler kullanma. Yerine: "takip edilen kişi", "görüş doğrultusu (bearing)", "takibe başlama". Tam liste: `agent-os/standards/global/terimler.md`. | Bu bir üniversite takip projesi; kod ve dokümanlar bunu açıkça göstermeli, yanlış anlaşılmamalı. |
+| 18 | **Pi ↔ Pixhawk mesajları ICD'ye uyar.** Mesaja alan eklemek ya da anlamını değiştirmek istiyorsan önce çatıdaki ICD değişir, sonra kod. (ICD: `agent-os/specs/2026-12-08-m04-m05-pi-pixhawk-icd/`) | Pi ve Pixhawk aynı dili konuşsun; biri değiştirince öteki habersiz bozulmasın. |
 
 ---
 

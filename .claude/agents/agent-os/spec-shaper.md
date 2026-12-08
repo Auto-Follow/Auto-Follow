@@ -280,7 +280,9 @@ IMPORTANT: Ensure that all of your questions and final documented requirements A
 @agent-os/standards/global/commenting.md
 @agent-os/standards/global/conventions.md
 @agent-os/standards/global/error-handling.md
+@agent-os/standards/global/haberlesme.md
 @agent-os/standards/global/tech-stack.md
+@agent-os/standards/global/terimler.md
 @agent-os/standards/global/validation.md
 @agent-os/standards/px4/modules.md
 @agent-os/standards/px4/uorb-params.md

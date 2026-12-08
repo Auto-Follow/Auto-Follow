@@ -58,6 +58,8 @@ Komutlar Claude Code'da `/agent-os:` önekiyle görünür: `/agent-os:plan-produ
     - Branch `ozellik/m07-<ad>` · spec klasörü `<tarih>-m07-<ad>` · commit `<spec-klasor-adi>: ...` · PR başlığı `[M07] <başlık>`.
     - Kod yazmadan önce spec dokümanı olur (`/agent-os:shape-spec` → `write-spec` → `create-tasks`). Kararlar, gerekçeler, test sonuçları ve karşılaşılan sorunlar o spec klasörüne yazılır; doküman koddan geri kalmaz.
     - Kullanıcı numarasız veya spec'siz bir işe başlamak isterse önce bunu hatırlat ve hangi maddeye ait olduğunu sor.
+12. **Sivil ve tarafsız dil:** Bu bir üniversite takip (follow) projesidir. Kod, ad, mesaj, log, commit, PR ve dokümanda askerî/saldırı çağrışımlı kelimeler kullanılmaz ("hedef/target" kişi için, "LOS", "kilitlenme", "angajman", "nişan" vb.). Kelime tablosu ve istisnalar: `agent-os-profilleri/auto-follow/standards/global/terimler.md`. Yeni ad koymadan önce oraya bakılır; dokunulan dosyadaki eski kullanım düzeltilir.
+13. **Pi ↔ Pixhawk mesajları ICD'ye uyar:** `agent-os/specs/2026-12-08-m04-m05-pi-pixhawk-icd/`. Mesaj/alan/anlam önce ICD'de değişir, sonra kodda. Ayrıntı: `agent-os-profilleri/auto-follow/standards/global/haberlesme.md`.
 
 ## Henüz kesinleşmemiş konular
 
