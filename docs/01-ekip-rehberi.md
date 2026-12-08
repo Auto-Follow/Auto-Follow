@@ -503,6 +503,17 @@ PX4 kurulum/derleme sorunları için: `Autopilot/TEZ_README.md` → "Sorun gider
 2. Hata mesajını **olduğu gibi** kopyalayıp gruba yaz (ekran görüntüsü de olur). "Çalışmıyor" yerine "şu komutu çalıştırdım, şu mesajı aldım" yaz.
 3. Emin olmadığın bir komutu çalıştırmadan önce sor. Soru sormak hiçbir zaman sorun değil; bozulan `main`'i düzeltmek sorun.
 
+### Resmî dokümanlar: araştırırken ilk bakılacak yerler
+
+| Konu | Adres |
+|---|---|
+| PX4 (bizim sürümümüz: v1.17) | https://docs.px4.io/v1.17/en/ |
+| PX4 ile MAVLink | https://docs.px4.io/v1.17/en/mavlink/ |
+| Raspberry Pi 5 ve Raspberry Pi OS | https://www.raspberrypi.com/documentation/ |
+| Camera Module 3 ve kamera yazılımı (`picamera2`) | https://www.raspberrypi.com/documentation/computers/camera_software.html |
+
+**Dikkat:** PX4 sitesinin açılış sayfası (https://docs.px4.io/main/en/) en yeni geliştirme sürümünü gösterir. Orada okuduğun bir özellik bizim sabit sürümümüzde (v1.17.0) olmayabilir. Adreste `main` yerine `v1.17` yazan sayfaları kullan; emin değilsen Claude'a "bu v1.17 kaynak kodunda var mı?" diye sor.
+
 ---
 
 ## 14. Durum ve değişiklik günlüğü

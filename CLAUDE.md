@@ -61,6 +61,18 @@ Komutlar Claude Code'da `/agent-os:` önekiyle görünür: `/agent-os:plan-produ
 12. **Sivil ve tarafsız dil:** Bu bir üniversite takip (follow) projesidir. Kod, ad, mesaj, log, commit, PR ve dokümanda askerî/saldırı çağrışımlı kelimeler kullanılmaz ("hedef/target" kişi için, "LOS", "kilitlenme", "angajman", "nişan" vb.). Kelime tablosu ve istisnalar: `agent-os-profilleri/auto-follow/standards/global/terimler.md`. Yeni ad koymadan önce oraya bakılır; dokunulan dosyadaki eski kullanım düzeltilir.
 13. **Pi ↔ Pixhawk mesajları ICD'ye uyar:** `agent-os/specs/2026-12-08-m04-m05-pi-pixhawk-icd/`. Mesaj/alan/anlam önce ICD'de değişir, sonra kodda. Ayrıntı: `agent-os-profilleri/auto-follow/standards/global/haberlesme.md`.
 
+## Araştırma kaynakları
+
+Bir konuyu araştırırken önce bu resmî dokümanlara bakılır (spec'ten bağımsız, her iş için geçerli):
+
+| Konu | Adres | Not |
+|---|---|---|
+| PX4 | https://docs.px4.io/v1.17/en/ | **Bizim sürümümüz.** Genel giriş https://docs.px4.io/main/en/ `main` dalını gösterir ve v1.17'den ileridedir; `main`'de okunan bir özellik v1.17.0'da olmayabilir. Çelişkide `Autopilot/` altındaki kilitli kaynak kod geçerlidir |
+| PX4 MAVLink | https://docs.px4.io/v1.17/en/mavlink/ | Stream ekleme, mesaj alma, profiller, `MAV_X_*` parametreleri |
+| Raspberry Pi 5, Pi OS, Camera Module 3 | https://www.raspberrypi.com/documentation/ | Kamera yazılımı (`picamera2`, `rpicam-apps`): https://www.raspberrypi.com/documentation/computers/camera_software.html · kamera donanımı: https://www.raspberrypi.com/documentation/accessories/camera.html |
+
+Dokümandan alınan bilgi spec'e yazılırken sayfanın adresi ve hangi sürüme ait olduğu belirtilir.
+
 ## Henüz kesinleşmemiş konular
 
 **İsimlendirme:** PX4 parametre, modül, airframe, Gazebo modeli ve dosya adlarını **işi yapan kişi kendi spec'inde belirler**. Önceden belirlenmiş bir ad veya ön ek yoktur; Claude bir ön ek dayatmaz. Sadece PX4 kurallarına uyulur (parametre: büyük harf, ≤16 karakter, çakışma yok).

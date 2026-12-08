@@ -295,3 +295,28 @@ m03 (frame ortak spec'i) yazılana kadar geçerlidir. m03 yazılınca ICD ona g�
 - **Kullanılmayan alanlar 0, "değer yok" NaN (Karar, 2026-12-08):** MAVLink v2 payload'ın sonundaki sıfır baytlarını göndermez (truncation); alıcı eksik kısmı sıfırla doldurur. `DEBUG_FLOAT_ARRAY` tam haliyle 252 bayt içerik + 12 bayt çerçeve = 264 bayt; NaN'ın baytları sıfır olmadığı için NaN'la doldurulan dizi kırpılmaz. Bu yüzden dizinin **sonundaki kullanılmayan alanlar 0** gönderilir (ör. 20 alan kullanılırsa mesaj ≈ 112 bayt; 30 Hz'de ≈ 7,9 kB/s yerine ≈ 3,4 kB/s). NaN yalnızca **kullanılan alanların içinde** "değer yok" anlamında kullanılır (ör. kişi yokken bearing, bu sürümde mesafe). Alan sırası buna göre seçilir: her zaman dolu olan alanlar başta, ileride kullanılacaklar sonda.
 - **Mesajların birleştirilmesi (Karar, 2026-12-08):** Standart veriler (attitude, batarya, GPS, mod vb.) PX4'ün standart MAVLink mesajlarıyla **ayrı ayrı** gelir; tek bir çatı mesajda toplanmaz (çerçeve yükü yalnız 12 bayt; her mesajın hızı farklı; PX4'te yeni paketleme kodu ve flash gerekir; float32 enlem/boylamı taşıyamaz; bir paket bozulunca yalnız o veri kaybolur; hazır araçlar standart mesajları tanır). Bize özel veriler her yönde **tek mesajda** toplanır: Pi → PX4'te aynı kareye ait bütün alanlar tek pakette (tutarlılık; ikiye bölünürse ikisi de `debug_array`'e düşer ve biri ötekinin üzerine yazabilir), PX4 → Pi'de takip durumu tek pakette.
 - Video, log ve model dosyaları repoya girmez (kural 9). Test vektörleri küçük metin ya da ikili dosyalardır.
+
+#### PX4 doküman ve kaynak taraması (2026-12-08)
+
+PX4 MAVLink dokümanları (`docs.px4.io`, mavlink / mavlink_peripherals / companion_computer sayfaları) okundu; dokümanda bulunmayan ya da `main` sürümüne ait olan bilgiler kilitli **v1.17.0 kaynak kodundan** doğrulandı. Doküman `main` dalı v1.17'den ileridedir (sürüm menüsünde v1.18 "stable"); bu proje için doğru adres `https://docs.px4.io/v1.17/en/`'dir. Çelişki olursa **kaynak kod geçerlidir**.
+
+| Konu | Bulgu | Kaynak | ICD'ye etkisi |
+|---|---|---|---|
+| `MAV_1_CONFIG` | Varsayılan boş: TELEM2'de MAVLink kapalı. 102 = TELEM2 | `src/modules/mavlink/module.yaml:47`, `Tools/serial/generate_config.py:92` | Açıkça ayarlanır |
+| `MAV_1_MODE` | Varsayılan 2 = Onboard | `module.yaml:79` | Ayar gerekmez, yine de ICD'de yazılır |
+| `MAV_1_RATE` | Varsayılan 0 = hattın teorik hızının yarısı (bayt/s) | `module.yaml:98`, doküman | Açık bir değer seçilir (**Açık**) |
+| `MAV_1_FORWARD` | Varsayılan kapalı: Pi'nin mesajları TELEM1'deki yer istasyonuna iletilmez, yer istasyonunun mesajları Pi'ye gelmez | `module.yaml:113` | Kapalı kalır (**Karar önerisi**); açılırsa telemetri radyosu (düşük bant) dolar |
+| `MAV_1_FLOW_CTRL` | Varsayılan 2 = otomatik algılama | `module.yaml:171-184` | RTS/CTS bağlanmadığı için 0 (zorla kapalı) yazılır |
+| `SER_TEL2_BAUD` | Varsayılan 921600. PX4'ün Raspberry Pi rehberi 57600 diyor (çelişki) | `generate_config.py:95`, doküman | ICD 921600'ü açıkça yazar; Pi tarafı da aynı değeri kullanır |
+| `MAV_PROTO_VER` | Varsayılan 2: her zaman MAVLink 2 | `src/modules/mavlink/mavlink_params.c:58` | Ayar gerekmez |
+| `MAV_SYS_ID` / `MAV_COMP_ID` | Varsayılan 1 / 1 | `mavlink_params.c:41,50` | Kimlik tablosunun temeli |
+| `UXRCE_DDS_CFG` | TELEM2'de MAVLink ile aynı anda kullanılamaz; 0 olmalı (ROS 2 kullanılmıyor) | doküman (pixhawk_rpi) | ICD'de koşul olarak yazılır |
+| Mesaj imzalama | `main` dokümanında var, **v1.17.0 kaynağında yok** | kaynak taraması | Kullanılmaz; ICD'de "yok" diye yazılır |
+| Pi bağlantısının izlenmesi | PX4, türü `MAV_TYPE_ONBOARD_CONTROLLER` olan heartbeat'i izler; `COM_OBC_LOSS_T` (varsayılan 5 s) boyunca gelmezse "onboard controller" kaybı uyarısı verir | `src/modules/commander/Commander.cpp:2795-2865`, `commander_params.c:380` | Bu heartbeat'i **yalnız algılama/gönderici programı** gönderir (OSD gönderirse algılama çökse de PX4 kaybı görmez). Soru 4'ün ("Pi bağlı değil" uyarısı) hazır karşılığı |
+| TIMESYNC | PX4 hem soru gönderir hem gelen soruya (`tc1 == 0`) cevap verir; kendi sorusunun cevabından offset hesaplar | `src/modules/mavlink/mavlink_timesync.cpp:62-76` | Pi kendi sorusunu gönderip cevaptan offset hesaplayabilir; PX4'ün sorularına da tek program cevap verir |
+| `MAV_CMD_SET_MESSAGE_INTERVAL` | Destekleniyor; profil varsayılanlarının üzerine yazar. Kalıcı olduğuna dair bilgi yok: PX4 yeniden başlayınca kaybolduğu varsayılır | doküman (mavlink_profiles) | Pi, PX4 yeniden başlayınca istekleri tekrarlar (Soru 2) |
+| Yeni stream ekleme | `MavlinkStream`'den türeyen sınıf, `mavlink_messages.cpp`'deki `streams_list`'e kayıt; varsayılan olarak akmaz, `configure_stream_local()` ile profile eklenir ya da `mavlink stream -r` komutuyla açılır | doküman (streaming_messages) | Takip durumu mesajı için gereken kilitli dosyalar: `mavlink_messages.cpp`, yeni stream başlığı, (profile eklenecekse) `mavlink_main.cpp` |
+| Onboard profili | "Hızlı bağlantıdaki (ör. Ethernet) yardımcı bilgisayar için" tanımlı; seri hatta akışların seyreltilmesi gerekir | doküman (mavlink_profiles) | Akış tablosu ve `MAV_1_RATE` kararını destekler |
+| Pi kablolama | TELEM2 TX (pin 2) → Pi RXD (GPIO 15, fiziksel pin 10); TELEM2 RX (pin 3) → Pi TXD (GPIO 14, pin 8); GND → pin 6. Pi'de `/dev/ttyAMA0` (`/dev/serial0`); `enable_uart=1`, `dtoverlay=disable-bt` | doküman (pixhawk_rpi) | Rehber eski Pi modelleri için yazılmış; **Pi 5'te doğrulanacak** (m23) |
+| mavlink-router | PX4 dokümanında geçmiyor | doküman | Kendi doğrulamamız gerekir (zaten görev) |
+
