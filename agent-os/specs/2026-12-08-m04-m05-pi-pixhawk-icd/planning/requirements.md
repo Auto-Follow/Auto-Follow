@@ -320,3 +320,18 @@ PX4 MAVLink dokümanları (`docs.px4.io`, mavlink / mavlink_peripherals / compan
 | Pi kablolama | TELEM2 TX (pin 2) → Pi RXD (GPIO 15, fiziksel pin 10); TELEM2 RX (pin 3) → Pi TXD (GPIO 14, pin 8); GND → pin 6. Pi'de `/dev/ttyAMA0` (`/dev/serial0`); `enable_uart=1`, `dtoverlay=disable-bt` | doküman (pixhawk_rpi) | Rehber eski Pi modelleri için yazılmış; **Pi 5'te doğrulanacak** (m23) |
 | mavlink-router | PX4 dokümanında geçmiyor | doküman | Kendi doğrulamamız gerekir (zaten görev) |
 
+#### Hata durumları ve işletim kuralları (2026-12-08, hepsi **Karar (öneri kabul)**)
+
+Gereksinimler gözden geçirilirken eksik kalan sekiz konu repo sorumlusuna soruldu; cevap: "Önerilen tamam."
+
+1. **Pi uçuş sırasında yeniden başlarsa:** Pi her açılışta rastgele bir **oturum numarası** seçer ve mesajın bir alanında gönderir. Oturum numarası değişince PX4 sıra sayacını sıfırlar ve mesajları kabul etmeye devam eder ("sıra no geri giderse mesaj atılır" kuralı yalnız aynı oturum içinde geçerlidir).
+2. **Açılış sırası ve PX4'ün yeniden başlaması:** Pi, PX4'ün heartbeat'ini görene kadar bekler, sonra akış hızı isteklerini (`SET_MESSAGE_INTERVAL`) gönderir. PX4'ün yeniden başladığını anlarsa (heartbeat kesilip geri gelirse) istekleri yeniden gönderir.
+3. **Saat eşleme hazır değilken:** Mesajda bir **"saat eşlendi" bayrağı** bulunur. Bayrak 0 iken PX4 mutlak çekim zamanını kullanmaz, yalnız yaş alanını kullanır.
+4. **Pi bağlı değilken / bağlantı koptuğunda:** PX4'ün hazır mekanizması kullanılır: `MAV_TYPE_ONBOARD_CONTROLLER` heartbeat'i `COM_OBC_LOSS_T` boyunca gelmezse PX4 uyarı verir. Bu heartbeat'i yalnız algılama/gönderici programı gönderir. Takip modülü ayrıca "Pi bağlı değil" durumunu takip durumu mesajına yazar. Pi yokken takip moduna geçişin engellenmesi m15/m16'nın kararıdır.
+5. **Pi'den PX4'e izin verilen komutlar (izin listesi):** Serbest: `SET_MESSAGE_INTERVAL`, parametre **okuma**, TIMESYNC, heartbeat, ICD'deki veri mesajı. Yasak: parametre **yazma**, arm/disarm, mod değiştirme, görev (mission) komutları.
+6. **Pi tarafı kayıt:** Pi gönderdiği her mesajı sıra no, oturum no ve zaman damgalarıyla kendi loguna yazar. PX4 ULog kaydıyla eşleştirme oturum no + sıra no üzerinden yapılır. Log dosyasının biçimi m17'de belirlenir.
+7. **ICD değişiklik süreci:** Mesaj içeriğindeki her değişiklik (alan eklemek dahil) ICD sürümünü 1 artırır. Değişiklik önce çatıda PR olarak açılır ve repo sorumlusu onaylar; ardından iki alt repo güncellenir. Uçuş ve SITL testlerinde kullanılan ICD sürümü `tez-*` tag notuna yazılır.
+8. **Kablo bağlantısı ICD'de yer alır:** TELEM2 TX → Pi RX, TELEM2 RX → Pi TX, GND ortak; TELEM2'nin 5V pini Pi'ye **bağlanmaz**. Pi 5'te kullanılacak UART ve pinler **(doğrulanacak)**; gerçek doğrulama m23'te.
+
+Write-spec'te belirlenecek teknik ayrıntılar (repo sorumlusu spec'te görüp onaylar): yalnız MAVLink 2, imzalama yok; kimlik tablosu (sysid/compid); kutu koordinatının başlangıç noktası ve tilt açısının işareti; mutlak zamanın float32 dizisinde taşınması; sıra numarasının üst sınırı ve başa dönme kuralı; kesin alan indeksleri, mesaj adları, `MAV_1_RATE` hesabı.
+
