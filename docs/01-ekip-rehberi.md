@@ -4,7 +4,7 @@
 > **Bu doküman ne?** Projede nasıl çalıştığımızı, git'e yeni başlayan birinin anlayacağı dille anlatır:
 > repolar nasıl düzenlendi, kurallar neler ve neden var, günlük iş adım adım nasıl yapılır, Claude Code ile nasıl çalışılır.
 >
-> Son güncelleme: **2026-10-25**. En sondaki **"Durum ve değişiklik günlüğü"** bölümü, yapılan ve sırada bekleyen işleri gösterir.
+> Son güncelleme: **2026-12-12**. En sondaki **"Durum ve değişiklik günlüğü"** bölümü, yapılan ve sırada bekleyen işleri gösterir.
 
 > [!WARNING]
 > **Çalışmaya başlamadan önce iki kural**
@@ -16,9 +16,12 @@
 |---|---|---|
 | [`01-ekip-rehberi.md`](01-ekip-rehberi.md) | Bu rehber: kurallar, çalışma düzeni, Claude/Agent OS | Herkes (**önce bunu oku**) |
 | [`02-ortak-yazilim-surumleri.md`](02-ortak-yazilim-surumleri.md) | Laptop ve Raspberry Pi'de kurulu olması gereken sabit sürümler | Herkes (kurulumda) |
-| [`05-ekip-rehberi-ilk-taslak.md`](05-ekip-rehberi-ilk-taslak.md) | Bu rehberin eski taslağı (arşiv; bilgileri eski) | Sadece geçmiş için |
+| [`teknik/mavlink-frame-yapisi.md`](teknik/mavlink-frame-yapisi.md) ([PDF](teknik/mavlink-frame-yapisi.pdf)) | Bilgilendirme: Pi ile Pixhawk arasındaki MAVLink mesajı bayt bayt nasıl taşınır | Pi ↔ Pixhawk haberleşmesine dokunan herkes |
+| [`arsiv/05-ekip-rehberi-ilk-taslak.md`](arsiv/05-ekip-rehberi-ilk-taslak.md) | Bu rehberin eski taslağı (arşiv; bilgileri eski) | Sadece geçmiş için |
 
-> `03` ve `04` numaralı dosyalar repo sorumlusunun kişisel notlarıdır; GitHub'a gönderilmez, bu yüzden repoda görmezsin.
+Klasörler: `docs/` kökünde ekibin günlük kullandığı dokümanlar (`01`, `02`) durur. `teknik/` bir konuyu anlatan bilgilendirme dokümanları, `arsiv/` artık kullanılmayan eski dokümanlar içindir.
+
+> `kisisel/` klasörü (`03` ve `04` numaralı dosyalar) repo sorumlusunun kişisel notlarıdır; GitHub'a gönderilmez, bu yüzden repoda görmezsin.
 
 ---
 
@@ -80,7 +83,7 @@ Bilgisayarında **herkeste aynı** şekilde durur:
 ~/Desktop/Projects/Auto-Follow/      ← ÇATI REPO
 ├── README.md
 ├── CLAUDE.md                        ← Claude'un her açılışta okuduğu kurallar
-├── docs/                            ← dokümanlar (numaralı: 01-ekip-rehberi.md, 02-...)
+├── docs/                            ← dokümanlar (01-ekip-rehberi.md, 02-...; teknik/, arsiv/)
 ├── kurulum.sh                       ← kurulum scripti
 ├── kurulum/                         ← Claude/Agent OS kurulum scriptleri
 ├── agent-os-profilleri/             ← Claude'un uyduğu kuralların kaynağı (repo sorumlusu düzenler)
@@ -541,6 +544,11 @@ Tüm görevler: [issue listesi](https://github.com/Auto-Follow/Auto-Follow/issue
 - [ ] **Ekip:** yol haritasından kendisine verilen maddeyi `/agent-os:shape-spec` ile başlatır (bkz. [9.6](#96-numaralandırma-her-iş-bir-yol-haritası-maddesine-bağlı), [10](#10-örnek-işler)).
 - [ ] Pixhawk 6C'de yer açmak (kullanılmayan PX4 modüllerini kapatan özel kart ayarı); ilk PX4 modülünden önce
 - [ ] Bu rehberin ekip ile birlikte gözden geçirilmesi
+
+### 2026-12-12: `docs/` klasörü gruplandı, MAVLink bilgilendirme dokümanı eklendi
+- `docs/` kökünde yalnız ekibin günlük kullandığı iki doküman kaldı: `01-ekip-rehberi.md` ve `02-ortak-yazilim-surumleri.md` (yerleri değişmedi, eski bağlantılar çalışır).
+- Yeni klasörler: `teknik/` (bilgilendirme dokümanları), `arsiv/` (eski taslak `05` buraya taşındı), `kisisel/` (repo sorumlusunun notları `03` ve `04`; repoya girmez).
+- Yeni doküman: [`teknik/mavlink-frame-yapisi.md`](teknik/mavlink-frame-yapisi.md). Pi'nin gönderdiği kişi doğrultusu mesajının MAVLink 2 paketi içinde nasıl taşındığını örnek baytlarla anlatır.
 
 ### 2026-12-06: Görüntü aktarım donanımı belli oldu
 - Yer istasyonuna görüntü aktarımı: **TS832** verici + **RC832** alıcı seti (analog video, 5.8 GHz, 48 kanal, 600 mW).

@@ -1,6 +1,6 @@
 # Auto-Follow Ekip Rehberi
 
-> **ARŞİV — bu taslak artık kullanılmıyor.** Güncel rehber: [`01-ekip-rehberi.md`](01-ekip-rehberi.md). Bu dosya sadece geçmiş için duruyor; içindeki bazı bilgiler (komut adları, CI süreleri, Agent OS yeri) eski.
+> **ARŞİV — bu taslak artık kullanılmıyor.** Güncel rehber: [`01-ekip-rehberi.md`](../01-ekip-rehberi.md). Bu dosya sadece geçmiş için duruyor; içindeki bazı bilgiler (komut adları, CI süreleri, Agent OS yeri) eski.
 >
 > (Eski not: Hüseyin onayladıktan sonra paylaşılacak ve PDF'e çevrilip sabitlenecek.)
 > Son güncelleme: 2026-09-27
