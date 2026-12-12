@@ -779,3 +779,36 @@ Bu tabloda **Karar** yazan satırlar repo sorumlusunca onaylanmıştır; metinde
 | Ö19 | Madde 4 doğrulamasında `SDLOG_PROFILE` Debug biti açılır (`debug_array` varsayılan olarak loglanmıyor) | 7.3 |
 | Ö20 | **Karar (2026-12-12).** Test vektörlerinin asıl kopyası bu spec klasöründe; alt repolara kopyalanır | 7.2 |
 | Ö21 | `KISI_BRG.time_usec` = çekim zamanı (PX4 saati); PX4 kullanmaz, yalnız Pi kaydı için | 3.1 |
+
+### 12.1 Kalınan yer (2026-12-12): açık öneriler ve bekleyen cevaplar
+
+Onay turu burada bırakıldı; bir sonraki oturum bu bölümden devam eder. Aşağıdaki altı öneri **henüz karar değildir**. Her satırda repo sorumlusunun sorusu, verilen açıklama ve beklenen cevap yazılıdır.
+
+| # | Repo sorumlusunun sorusu / notu | Verilen açıklama (özet) | Beklenen cevap |
+|---|---|---|---|
+| Ö3 | Hat gecikmesi (ms) ölçülmeli; kamera zaman damgası Pi saatiyle eşlenirse hat gecikmesi hesaplanamaz mı? Ayrı spec gerekir mi? | Önerilen yöntem zaten budur. Pi içi süre (t0 → t2, `yas_ms`) ve PX4 içi süre (t3 → t4, `islem_ms`) tek saatle ölçülür; hat gecikmesi (t2 → t3) iki ayrı saate düştüğü için saat farkı (TIMESYNC) bilinmeden ölçülemez. Saat eşlenmişse gecikme = t4 − t0 (hat dahil); eşlenmemişse `yas_ms` + `islem_ms` (hat hariç). Hat gecikmesinin kendisi: PX4 t3'ü `TAKIP_DRM` ile bildirir, Pi kendi kaydındaki t2 ile eşleştirir (Bölüm 5.4). Sınır: hat ≈ 1–3 ms, saat eşleme hatası ≈ 1 ms; hat ancak kabaca ölçülür. Ayrı spec şimdi gerekmez; ölçüm m23'te, kamera zaman damgası D7 | Onay / itiraz |
+| Ö8 | Fazla akışların gelmesi sorun olur mu; PX4 bunları neden gönderiyor? | Sorun değil, iyileştirme: hepsi açıkken ≈ 31,6 kB/s, sınır 46 kB/s. Onboard profili genel amaçlıdır (görsel konum kestirimi, engelden kaçınma, dışarıdan kontrol için ham IMU, odometri, quaternion). Kapatmanın faydası: Pi'de işlemci yükü (kaba hesap ≈ 450 yerine ≈ 130 paket/s; router her paketi dört uca kopyalar), saat eşleme ve `TAKIP_DRM` için daha boş hat, seyreltmeye karşı pay. Liste Pi kodundadır; PX4'e dokunmadan değişir | Onay / itiraz |
+| Ö13 | Zaman eşlemede interpolasyon yapıldığını duydum; doğrusu nasıl? | İki ayrı şey: (1) saat kayması (drift) için farkı doğruyla izlemek; 10 Hz sürekli soru ve son birkaç saniyelik pencere ile gerek kalmaz (pencerede kayma < 0,1 ms). (2) Araç durumunu çekim anına interpolasyonla taşımak = gecikme telafisi; bu sürümde kapsam dışı, çekim zamanı alanı bunu ileride mümkün kılar. **Ek öneri:** Bölüm 5.3'e "saat farkı, son 10 iyi cevabın ortancasıdır (kayan pencere)" açıklaması eklenir; bugünkü metin pencereyi tanımlamıyor | Ek öneriyle onay / itiraz |
+| Ö21 | "Çekim zamanı" ifadesi anlaşılmadı | `DEBUG_FLOAT_ARRAY`'in `data[]` dışında kendi 8 baytlık `time_usec` alanı vardır; boş bırakılamaz. Öneri: karenin çekildiği an (t0), PX4 saatiyle [µs]; saat eşlenmemişse 0. PX4 bu alanı okumaz, üzerine varış anını yazar. Yararı Pi tarafındaki kayıt ve hata ayıklama araçlarınadır: aynı bilgi `cekim_s` + `cekim_us`'ta iki parçadır, burada tek tam sayıdır. Alternatif: 0 yazmak | Onay / itiraz |
+| Ö16 | (henüz görüş bildirilmedi) | Yasak listesi kendi kodumuz için kuraldır; router süzgeci bu kuralın zorla uygulanmasıdır. Süzgecin seçilen router sürümünde olup olmadığı laptopta görülecek; yoksa kural yine geçerlidir | Onay / itiraz |
+| Ö19 | (henüz görüş bildirilmedi) | Yalnız SITL test düzenini etkiler; Debug biti açılmazsa `debug_array` loga yazılmaz ve "gönder–logla" testi kanıt üretemez | Onay / itiraz |
+
+**Bu oturumda konuşulan, tabloya girmeyen noktalar**
+
+- **Mesaj frekansı (Bölüm 3.1).** Sabit bir Hz seçilmedi; kural "işlenen kare başına bir mesaj"dır. 10–30 Hz aralığı requirements aşamasındaki öneridir, ölçüme dayanmaz: üst sınır kameranın olağan kare hızı, alt sınır PX4'ün 0,5 s zaman aşımında birkaç mesaj kaybını tolere edebilmesi (10 Hz'te 5 mesaj). Gerçek değer m23'te ölçülür (D10).
+- **HEARTBEAT 5 Hz (Ö10, Karar).** 5 Hz'in bilinen bir sakıncası yoktur (105 B/s; ayar yalnız TELEM2'yi etkiler). `mavlink stream` ile hızın gerçekten değiştiği laptoptaki SITL'de görülecek (D4).
+- **Mesajın bölünmesi / daha genel ad (Ö1, Karar).** Değerlendirildi, seçilmedi; gerekçe Ö1 satırında.
+- **Bilgilendirme dokümanı.** Frame yapısı, mavlink-router ve açılış sırası: `docs/teknik/mavlink-frame-yapisi.md` (PDF'i aynı klasörde).
+
+**Doğrulama planındaki değişiklik (Bölüm 7.4 buna göre güncellenecek)**
+
+- Repo sorumlusunun elinde şu an Raspberry Pi de Pixhawk da yok. Bölüm 7.4'teki "D3 Pi 3B üzerinde yapılır" kararı (2026-12-08) bu yüzden değişecek.
+- **Laptop kısmı bu spec'in görevidir (Karar, 2026-12-12):** mavlink-router laptopa kurulur ve Gazebo Harmonic SITL ile denenir (D4, Bölüm 7.3; D3'ün donanım gerektirmeyen maddeleri; Ö17'deki etiket ve derleme kontrolü).
+- **Pi kısmını bir ekip üyesi yapar.** Spec ona yalnız denemek kalacak şekilde hazırlanır: hazır router ayar dosyası, systemd servis dosyası, test göndericisi, adım adım doğrulama listesi (komut, beklenen çıktı, olmazsa ne yapılır) ve doldurulacak sonuç formu.
+- **Bekleyen bilgi:** bu ekip üyesinin elindeki donanım (Raspberry Pi 5 var mı, Pixhawk 6C var mı). Cevaba göre gerçek UART doğrulamaları (D1, D2) onun adımlarına girer ya da m23'e kalır.
+
+**Sıradaki adımlar**
+
+1. Yukarıdaki altı önerinin cevabı ve donanım bilgisi alınır.
+2. Metindeki "Öneri Ö*n*" etiketleri "Karar"a çevrilir; Bölüm 5.3 ve 7.4 güncellenir.
+3. `/agent-os:create-tasks`: laptop doğrulaması, ekip üyesi için doğrulama paketi, test vektörleri.
