@@ -18,10 +18,23 @@
 | Mesajın sabit alanları | $n_0$ | $8 + 2 + 10 = 20\ \text{bayt}$ | `time_usec`, `array_id`, `name` |
 | Sayı dizisi `data[]` | — | $58 \times 4 = 232\ \text{bayt}$ | 58 adet float32 |
 | Kullandığımız sayı adedi | $k$ | $20$ | `data[0]` … `data[19]` |
-| Gönderenin kimliği | — | sysid $1$, compid $191$ | Algılama/gönderici programı |
+| Gönderenin kimliği | — | sysid $1$, compid $191$ | Raspberry Pi 5'teki algılama/gönderici programı |
 | Pi içindeki dağıtıcı | — | mavlink-router | Seri hattı tek başına açar, programlara UDP ile dağıtır |
-| Program uçları | — | UDP $14601$ – $14604$ | Hepsi `127.0.0.1` üzerinde (Pi'nin kendi içi) |
+| Pi'deki programların uçları | — | UDP $14601$ – $14604$ | Hepsi `127.0.0.1` üzerinde (Pi'nin kendi içi) |
 | Mesaj frekansı | $f$ | $10$ – $30\ \text{Hz}$ | İşlenen kare başına bir mesaj |
+
+## Kim nerede çalışır?
+
+Dokümanda geçen "program" kelimesi her zaman **Raspberry Pi 5'in içinde çalışan bir yazılımı** anlatır. İki ayrı kart var; aralarındaki tek fiziksel bağlantı UART kablosudur.
+
+| Ad | Hangi kartta | Ne |
+|---|---|---|
+| Algılama/gönderici programı | Raspberry Pi 5 | Kameradan kişiyi bulur, `KISI_BRG` mesajını gönderir (bizim Python kodumuz, `Vision` reposu) |
+| OSD programı, kayıt programı | Raspberry Pi 5 | PX4'ten gelen veriyi görüntüye yazar / dosyaya kaydeder (bizim Python kodumuz) |
+| mavlink-router | Raspberry Pi 5 | Hazır bir araç; Pi'deki programlar ile seri hat arasında paket dağıtır |
+| PX4 | Pixhawk 6C | Uçuş yazılımı; MAVLink alıcısı ve takip modülü bunun içindedir (`Autopilot` reposu) |
+
+Yani "program ↔ router" konuşması Pi'nin **kendi içinde** kalır (UDP, kablo yok); kabloya çıkan tek şey router ile Pixhawk arasındaki UART'tır.
 
 ## Adım 1 · Büyük resim: frame nedir, neden var?
 
@@ -29,7 +42,7 @@
 
 ![senaryo](img/mavlink-frame/senaryo.png)
 
-- Pi'deki program 20 sayıyı hazırlar ve MAVLink kütüphanesine verir. Kütüphane bunları bir frame'e sarar.
+- Raspberry Pi 5'teki algılama/gönderici programı 20 sayıyı hazırlar ve MAVLink kütüphanesine verir. Kütüphane bunları bir frame'e sarar.
 - Frame, mavlink-router üzerinden UART'a, oradan Pixhawk'a gider.
 - PX4 frame'i açar, sağlamsa içindeki sayıları takip modülüne iletir.
 
@@ -39,16 +52,16 @@ $$\boxed{\text{frame} = \text{başlık} + \text{içerik (payload)} + \text{CRC}}
 
 ## Adım 2 · Hat uçtan uca: mavlink-router ne yapar?
 
-**Fikir:** Bir seri portu aynı anda yalnız **bir** program açabilir. Bizde ise PX4 ile konuşmak isteyen en az üç program var (algılama, OSD, kayıt). Çözüm: seri portu yalnız mavlink-router açar; programlar router'a Pi'nin kendi içindeki UDP portlarından bağlanır.
+**Fikir:** Bir seri portu aynı anda yalnız **bir** program açabilir. Bizde ise Raspberry Pi 5'in içinde PX4 ile konuşmak isteyen en az üç program çalışıyor (algılama, OSD, kayıt). Çözüm: Pi'nin seri portunu yalnız mavlink-router açar (o da Pi'de çalışır); programlar router'a Pi'nin kendi içindeki UDP portlarından bağlanır.
 
 ![hat](img/mavlink-frame/hat.png)
 
 - **Router paketlerin içine bakmaz, değiştirmez.** Bir uçtan gelen frame'i olduğu gibi diğer uçlara kopyalar. Baktığı tek yer başlıktaki kimliklerdir: hangi sysid/compid'in hangi uçta olduğunu öğrenir ve belli bir alıcıya yazılmış mesajı yalnız o uca gönderir. Alıcısı belli olmayan mesajlar (bizim `KISI_BRG`, telemetri akışları) bütün uçlara gider.
-- **PX4 → Pi yönü:** PX4'ün gönderdiği her paket dört program ucuna birden dağıtılır. OSD de kayıt da aynı telemetriyi görür.
-- **Pi → PX4 yönü:** Bir programın gönderdiği paket seri hatta çıkar. Bu yönde düzenli konuşan tek program algılama/göndericidir.
+- **PX4 → Pi yönü:** PX4'ün gönderdiği her paket Pi'deki dört program ucuna birden dağıtılır. OSD de kayıt da aynı telemetriyi görür.
+- **Pi → PX4 yönü:** Pi'deki bir programın gönderdiği paket seri hatta çıkar. Bu yönde düzenli konuşan tek program algılama/göndericidir.
 - **Kablo:** yalnız üç tel. Pi'nin TX'i Pixhawk'ın RX'ine, RX'i TX'ine, toprak toprağa. 5 V teli bağlanmaz; Pi kendi beslemesinden çalışır.
-- **Bir program çökerse** diğerleri etkilenmez: her birinin kendi portu var ve router o porta göndermeye devam eder.
-- **SITL'de** tek fark router'ın PX4 ucudur: seri hat yerine PX4 SITL'in UDP bağlantısı (router 14540'ta dinler). Programların portları ve kodu aynı kalır; laptopta sınadığımız düzen Pi'de de geçerlidir.
+- **Pi'deki bir program çökerse** diğerleri etkilenmez: her birinin kendi portu var ve router o porta göndermeye devam eder.
+- **SITL'de** tek fark router'ın PX4 ucudur: seri hat yerine PX4 SITL'in UDP bağlantısı (router 14540'ta dinler). Bu durumda programlar ve router Pi yerine laptopta çalışır; portları ve kodu aynı kalır, laptopta sınadığımız düzen Pi'de de geçerlidir.
 - **QGC bu hatta yoktur.** Yer istasyonu TELEM1'deki radyodan bağlanır.
 
 Ayar dosyasının kabaca görünüşü (taslak; yazımı seçilen sürümde doğrulanacak, ICD'de D3):
@@ -61,7 +74,7 @@ Ayar dosyasının kabaca görünüşü (taslak; yazımı seçilen sürümde doğ
 [UdpEndpoint bench]      Address = 127.0.0.1       Port = 14604
 ```
 
-$$\boxed{\text{program} \;\xleftrightarrow{\ \text{UDP}\ }\; \text{mavlink-router} \;\xleftrightarrow{\ \text{UART}\ }\; \text{PX4}}$$
+$$\boxed{\underbrace{\text{program} \;\xleftrightarrow{\ \text{UDP}\ }\; \text{mavlink-router}}_{\text{Raspberry Pi 5'in içinde}} \;\xleftrightarrow{\ \text{UART kablosu}\ }\; \underbrace{\text{PX4}}_{\text{Pixhawk 6C}}}$$
 
 ## Adım 3 · Frame'in parçaları
 
@@ -77,7 +90,7 @@ $$\boxed{\text{program} \;\xleftrightarrow{\ \text{UDP}\ }\; \text{mavlink-route
 | 3 | CMP FLAGS | 1 | "Anlamıyorsan da oku" bayrakları. Kullanılmıyor |
 | 4 | SEQ | 1 | Gönderenin paket sayacı (0 – 255, sonra başa döner). Kayıp paketi saymak için |
 | 5 | SYS ID | 1 | Gönderen sistem (araç) |
-| 6 | COMP ID | 1 | Gönderen bileşen (araç içindeki program/cihaz) |
+| 6 | COMP ID | 1 | Gönderen bileşen (araçtaki bir cihaz ya da Pi'deki bir program) |
 | 7 – 9 | MSG ID | 3 | Mesajın türü. İçeriğin nasıl çözüleceğini bu söyler |
 | 10 … | PAYLOAD | $n$ | Mesajın alanları |
 | son 2 | CRC | 2 | Sağlama sayısı |
@@ -100,7 +113,7 @@ En kısa paket 12 bayt (içerik yok), en uzun paket 280 bayttır (255 bayt içer
 | CMP FLAGS | $0$ | `00` | — |
 | SEQ | örnekte $7$ | `07` | Kütüphane her pakette kendisi artırır |
 | SYS ID | $1$ | `01` | Araçla aynı sistem. PX4, Pi'nin heartbeat'ini ancak böyle sayıyor |
-| COMP ID | $191$ | `BF` | `MAV_COMP_ID_ONBOARD_COMPUTER`: algılama/gönderici programı |
+| COMP ID | $191$ | `BF` | `MAV_COMP_ID_ONBOARD_COMPUTER`: Pi'deki algılama/gönderici programı |
 | MSG ID | $350$ | `5E 01 00` | `DEBUG_FLOAT_ARRAY` |
 
 - Pi'deki her program aynı SYS ID'yi, farklı COMP ID'yi kullanır (OSD 157, kayıt 155). Böylece bir paketin hangi programdan çıktığı başlıktan anlaşılır.
@@ -222,9 +235,9 @@ Kırpma olmasaydı aynı mesaj $264 \times 30 = 7\,920\ \text{bayt/s}$ tutardı.
 
 ![acilis](img/mavlink-frame/acilis.png)
 
-1. **Router başlar** (Pi açılınca kendiliğinden) ve seri ucu açar.
-2. **PX4 konuşmaya başlar:** heartbeat ve varsayılan telemetri akışları gelir; router bunları bütün programlara dağıtır.
-3. **Gönderici kendini tanıtır:** saniyede bir heartbeat. PX4 bunu görünce "Pi bağlı" der; 2,5 s gelmezse bağlantıyı kopmuş sayar.
+1. **Router başlar** (Raspberry Pi 5 açılınca kendiliğinden) ve Pi'nin seri ucunu açar.
+2. **PX4 konuşmaya başlar:** heartbeat ve varsayılan telemetri akışları gelir; router bunları Pi'deki bütün programlara dağıtır.
+3. **Pi'deki gönderici program kendini tanıtır:** saniyede bir heartbeat. PX4 bunu görünce "Pi bağlı" der; 2,5 s gelmezse bağlantıyı kopmuş sayar.
 4. **Gönderici akışları düzenler:** PX4'e "şu mesajı kapat, şunu yavaşlat" isteklerini yollar ve her biri için onay bekler. Bu istekler kalıcı değildir; PX4 yeniden başlarsa tekrarlanır.
 5. **Saatler eşlenir:** iki taraf TIMESYNC mesajlarıyla birbirinin saatini sorar; Pi aradaki farkı hesaplar. Böylece "kare ne zaman çekildi" bilgisi PX4'ün saatiyle söylenebilir.
 6. **Asıl iş başlar:** işlenen her kare için bir `KISI_BRG` paketi (bu dokümandaki 112 bayt) gider.
@@ -238,7 +251,8 @@ $$\boxed{\text{router} \rightarrow \text{heartbeat} \rightarrow \text{akış aya
 
 | Konu | Sonuç |
 |---|---|
-| Hat | program ↔ UDP ↔ mavlink-router ↔ UART (921600) ↔ PX4 TELEM2 |
+| Hat | Raspberry Pi 5 içinde: program ↔ UDP ↔ mavlink-router · kablo: UART (921600) · Pixhawk 6C: PX4 TELEM2 |
+| "Program" | Raspberry Pi 5'te çalışan yazılım (algılama/gönderici, OSD, kayıt) |
 | Router'ın işi | Paketi değiştirmeden dağıtmak; seri portu tek başına açmak |
 | Frame | Başlık (10) + içerik ($n$) + CRC (2); $L = n + 12$ |
 | Başlıkta bizim değerler | STX `0xFD`, sysid 1, compid 191, msgid 350 |
@@ -261,7 +275,7 @@ $$\boxed{\text{router} \rightarrow \text{heartbeat} \rightarrow \text{akış aya
 | Ö3 · çekim zamanı iki alanda | float32'nin $2^{24}$ sınırı (Adım 7) |
 | Ö4 · `sira_no` / `oturum_no` aralıkları | Aynı sınır; başlıktaki SEQ'in neden yetmediği (Adım 4, 7) |
 | Ö7 · sysid 1, compid 191 / 157 / 155 / 25 | Başlıktaki kimlik alanları (Adım 4) |
-| Ö7 · UDP uçları 14601 – 14604 | Her programın router'daki kendi ucu (Adım 2) |
+| Ö7 · UDP uçları 14601 – 14604 | Pi'deki her programın router'daki kendi ucu (Adım 2) |
 | Ö11 · yankı çözümü | Geri gelen mesaj da kimlik 350'dir; ayırt etmek için `name` + `array_id` + kaynak kimliğine bakılır (Adım 4, 5) |
 | Ö12 · `TAKIP_DRM` 23 alan, 124 bayt | Aynı formül: $20 + 4 \times 23 + 12 = 124$ (Adım 6) |
 | Ö17 · mavlink-router v4 | Hattın ortasındaki dağıtıcı (Adım 2); sürüm sabitlenmeden kullanılmaz |
