@@ -754,26 +754,28 @@ m03 (frame ortak spec'i) yazılana kadar geçerlidir; m03 yazılınca ICD ona g�
 
 ## 12. Onay bekleyen öneriler (tek geçişte onay için)
 
+Bu tabloda **Karar** yazan satırlar repo sorumlusunca onaylanmıştır; metindeki "Öneri Ö*n*" etiketleri o satırlar için **Karar** olarak okunur. Etiketi olmayan satırlar hâlâ onay bekler.
+
 | # | Öneri | Bölüm |
 |---|---|---|
 | Ö1 | ~~Öneri~~ → **Karar (2026-12-12):** Pi → PX4 `KISI_BRG` / `array_id` 1; PX4 → Pi `TAKIP_DRM` / `array_id` 2. Daha genel bir ad (`KISI_ALGI`) ve mesajı bölme seçeneği değerlendirildi, ikisi de seçilmedi: `debug_array` konusunda kuyruk olmadığı için aynı kareye ait iki mesaj birbirini ezebilir; tek mesaj kareyi bölünmeden taşır | 3.1, 4.2 |
-| Ö2 | `KISI_BRG` alan düzeni: 20 alan, sürüm ilk alanda, `pi_durum` dahil; paket 112 bayt | 3.2 |
+| Ö2 | **Karar (2026-12-12).** `KISI_BRG` alan düzeni: 20 alan, sürüm ilk alanda, `pi_durum` dahil; paket 112 bayt | 3.2 |
 | Ö3 | Mutlak çekim zamanı iki alanda: tam saniye + mikrosaniye kalanı | 3.2 |
-| Ö4 | `sira_no` 0 … 16 777 215, modüler "ileri" kuralı; `oturum_no` 1 … 16 777 215 | 3.2, 6.3 |
+| Ö4 | **Karar (2026-12-12).** `sira_no` 0 … 16 777 215, modüler "ileri" kuralı; `oturum_no` 1 … 16 777 215 | 3.2, 6.3 |
 | Ö5 | ~~Tilt: radyan~~ → **Karar (2026-12-08): derece**, aşağı eğik = negatif; Vision tarafı uyarlanır | 3.2 |
-| Ö6 | Kutu: orijin sol üst; (`u0`, `v0`) sol üst, (`u1`, `v1`) sağ alt; tam kare boyutuna bölünür | 3.2 |
-| Ö7 | Kimlikler (sysid 1; compid 191 / 157 / 155 / 25) ve UDP uçları 14601–14604; router program uçlarına kendisi gönderir | 2.3, 2.4 |
+| Ö6 | **Karar (2026-12-12).** Kutu: orijin sol üst; (`u0`, `v0`) sol üst, (`u1`, `v1`) sağ alt; tam kare boyutuna bölünür | 3.2 |
+| Ö7 | **Karar (2026-12-12).** Kimlikler (sysid 1; compid 191 / 157 / 155 / 25) ve UDP uçları 14601–14604; router program uçlarına kendisi gönderir | 2.3, 2.4 |
 | Ö8 | Akış hızları (`ATTITUDE` 50, `GLOBAL_POSITION_INT` 10, `LOCAL_POSITION_NED` 10, `RC_CHANNELS` 5 Hz) ve kapatılan akışlar listesi | 4.1 |
-| Ö9 | `MAV_1_RATE = 46080` B/s | 1.2, 4.1 |
-| Ö10 | HEARTBEAT 5 Hz Pi'den istenemiyor (kaynakta reddediliyor): PX4 açılışında `mavlink stream` ile ayarlanır; ayrıca `TAKIP_DRM`'ye `arac_arm` ve `nav_state` eklenir | 4.1 |
-| Ö11 | Yankı çözümü: ayrı stream + ayrı uORB kaynağı + listede sıra + Onboard profiline 10 Hz + Pi'de `SET_MESSAGE_INTERVAL(350, −1)` ve ad/kimlik süzgeci; üç kilitli mavlink dosyası | 4.3 |
-| Ö12 | `TAKIP_DRM` alan düzeni: 23 alan; `kontrol_sonuc` kodları (10 ve 11 yeni); paket 124 bayt | 4.2 |
+| Ö9 | **Karar (2026-12-12).** `MAV_1_RATE = 46080` B/s | 1.2, 4.1 |
+| Ö10 | **Karar (2026-12-12).** 5 Hz kalır. HEARTBEAT 5 Hz Pi'den istenemiyor (kaynakta reddediliyor): PX4 açılışında `mavlink stream` ile ayarlanır; ayrıca `TAKIP_DRM`'ye `arac_arm` ve `nav_state` eklenir | 4.1 |
+| Ö11 | **Karar (2026-12-12).** Yankı çözümü: ayrı stream + ayrı uORB kaynağı + listede sıra + Onboard profiline 10 Hz + Pi'de `SET_MESSAGE_INTERVAL(350, −1)` ve ad/kimlik süzgeci; üç kilitli mavlink dosyası | 4.3 |
+| Ö12 | **Karar (2026-12-12).** Uçuş modu ve arm bilgisi OSD için zorunludur (`nav_state`, `mod_aktif`, `arac_arm`). `TAKIP_DRM` alan düzeni: 23 alan; `kontrol_sonuc` kodları (10 ve 11 yeni); paket 124 bayt | 4.2 |
 | Ö13 | Zaman eşleme sayıları: Pi sorusu 10 Hz; gidiş-dönüş ≤ 20 ms; en az 10 cevap; 5 s tazelik; 100 ms tutarlılık eşiği | 5.2–5.4 |
-| Ö14 | Pi tarafı süreler: yaş > 500 ms → `durum = 2`; 0,2 s karesiz → karesiz `durum = 2` mesajı | 6.2 |
-| Ö15 | m15 uyarlaması: "sessizlikte sıra unutma" kuralı kaldırılır. ~~Norm toleransı 1e-3~~ → **Karar (2026-12-08): m15'teki 0,1 kalır** | 6.3, 9 |
+| Ö14 | **Karar (2026-12-12).** Pi tarafı süreler: yaş > 500 ms → `durum = 2`; 0,2 s karesiz → karesiz `durum = 2` mesajı | 6.2 |
+| Ö15 | **Karar (2026-12-12).** m15 uyarlaması: "sessizlikte sıra unutma" kuralı kaldırılır. ~~Norm toleransı 1e-3~~ → **Karar (2026-12-08): m15'teki 0,1 kalır** | 6.3, 9 |
 | Ö16 | Yasak listesine `SYSTEM_TIME` ve "listede olmayan her şey" eklenir; router'da çıkış süzgeci | 6.6 |
-| Ö17 | mavlink-router v4, kaynaktan derleme; laptop ve Pi'de aynı sürüm | 7.4 |
-| Ö18 | OSD ve kayıt programları heartbeat göndermez | 2.4 |
+| Ö17 | **Karar (2026-12-12).** Etiket ve derleme önce laptopta (SITL) görülür, sonra `VERSIONS.md`'ye yazılır. mavlink-router v4, kaynaktan derleme; laptop ve Pi'de aynı sürüm | 7.4 |
+| Ö18 | **Karar (2026-12-12).** OSD ve kayıt programları heartbeat göndermez | 2.4 |
 | Ö19 | Madde 4 doğrulamasında `SDLOG_PROFILE` Debug biti açılır (`debug_array` varsayılan olarak loglanmıyor) | 7.3 |
-| Ö20 | Test vektörlerinin asıl kopyası bu spec klasöründe; alt repolara kopyalanır | 7.2 |
+| Ö20 | **Karar (2026-12-12).** Test vektörlerinin asıl kopyası bu spec klasöründe; alt repolara kopyalanır | 7.2 |
 | Ö21 | `KISI_BRG.time_usec` = çekim zamanı (PX4 saati); PX4 kullanmaz, yalnız Pi kaydı için | 3.1 |
