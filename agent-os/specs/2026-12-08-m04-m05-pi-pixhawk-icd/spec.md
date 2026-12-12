@@ -159,7 +159,7 @@ Bütün uçlar `127.0.0.1` üzerindedir; Pi'de ve SITL laptopunda aynıdır.
 
 ## 3. Pi → PX4: kişi doğrultusu mesajı
 
-### 3.1 Zarf (Karar (öneri kabul); ad kesinleşmesi Öneri Ö1)
+### 3.1 Zarf (Karar; ad 2026-12-12'de kesinleşti)
 
 | Alan | Değer | Not |
 |---|---|---|
@@ -289,7 +289,7 @@ Onboard modunun varsayılan hızları `src/modules/mavlink/mavlink_main.cpp:1474
 | Alan | Değer |
 |---|---|
 | Mesaj | `DEBUG_FLOAT_ARRAY` (id 350), kaynak sysid 1 / compid 1 |
-| `name` / `array_id` | `TAKIP_DRM` (9 karakter) / 2 (**Öneri Ö1**) |
+| `name` / `array_id` | `TAKIP_DRM` (9 karakter) / 2 (**Karar, 2026-12-12**) |
 | `time_usec` | `auto_follow_status.timestamp` [µs, PX4 saati]; uint64 olduğu için hatasız |
 | Hız | 10 Hz |
 | Kaynak | uORB `auto_follow_status` (m15); stream yalnız bu konuyu okur, `debug_array`'e dokunmaz |
@@ -756,7 +756,7 @@ m03 (frame ortak spec'i) yazılana kadar geçerlidir; m03 yazılınca ICD ona g�
 
 | # | Öneri | Bölüm |
 |---|---|---|
-| Ö1 | Adlar: Pi → PX4 `KISI_BRG` / `array_id` 1 (kesinleşir); PX4 → Pi `TAKIP_DRM` / `array_id` 2 | 3.1, 4.2 |
+| Ö1 | ~~Öneri~~ → **Karar (2026-12-12):** Pi → PX4 `KISI_BRG` / `array_id` 1; PX4 → Pi `TAKIP_DRM` / `array_id` 2. Daha genel bir ad (`KISI_ALGI`) ve mesajı bölme seçeneği değerlendirildi, ikisi de seçilmedi: `debug_array` konusunda kuyruk olmadığı için aynı kareye ait iki mesaj birbirini ezebilir; tek mesaj kareyi bölünmeden taşır | 3.1, 4.2 |
 | Ö2 | `KISI_BRG` alan düzeni: 20 alan, sürüm ilk alanda, `pi_durum` dahil; paket 112 bayt | 3.2 |
 | Ö3 | Mutlak çekim zamanı iki alanda: tam saniye + mikrosaniye kalanı | 3.2 |
 | Ö4 | `sira_no` 0 … 16 777 215, modüler "ileri" kuralı; `oturum_no` 1 … 16 777 215 | 3.2, 6.3 |
