@@ -64,7 +64,7 @@ Pi 5'in görüntüden çıkardığı kişi doğrultusunu Pixhawk 6C'ye, Pixhawk'
 
 - TELEM2 = UART5 = `/dev/ttyS3` (`boards/px4/fmu-v6c/default.px4board:6`; https://docs.px4.io/v1.17/en/flight_controller/pixhawk6c). Sinyal seviyesi 3,3 V.
 - Pin 2, 3, 6 eşlemesi: https://docs.px4.io/v1.17/en/companion_computer/pixhawk_rpi. Pin 1, 4, 5'in sırası Pixhawk bağlantı standardına göre yazıldı; Holybro 6C pin şemasından **(doğrulanacak) D2**.
-- Pi tarafı: `/dev/ttyAMA0` (`/dev/serial0`), 921600 baud, 8N1, akış kontrolü yok. PX4 rehberi eski Pi modelleri için yazılmış (`enable_uart=1`, `dtoverlay=disable-bt`); Pi 5'te hangi UART ve hangi `config.txt` ayarının gerektiği ekip üyesinin doğrulama paketinde **(doğrulanacak) D1**.
+- Pi tarafı: `/dev/ttyAMA0` (GPIO 14/15'teki UART0), 921600 baud, 8N1, akış kontrolü yok. PX4 rehberi eski Pi modelleri için yazılmış (`enable_uart=1`, `dtoverlay=disable-bt`); Pi 5'te hangi UART ve hangi `config.txt` ayarının gerektiği ekip üyesinin doğrulama paketinde **(doğrulanacak) D1**. Raspberry Pi belgesine göre (https://www.raspberrypi.com/documentation/computers/configuration.html, "Configure UARTs", 2026-12-13'te okundu) Pi 5'te `/dev/serial0` varsayılan olarak ayrı hata ayıklama konektörünü (`/dev/ttyAMA10`) gösterir; bu yüzden ayarlarda `serial0` değil `ttyAMA0` yazılır. `enable_uart=1`, hata ayıklama konektörü boşsa çekirdek mesajlarını GPIO 14/15'e yönlendirebilir: seri konsol kapalı olmalıdır (doğrulama listesi 2.1).
 
 ### 1.2 PX4 parametreleri
 
@@ -473,7 +473,7 @@ PX4 saati                                            |----->| t3 varış        
 - **Tutarlılık kontrolü (Karar Ö13):** iki yöntemin sonucu 100 ms'den fazla ayrışırsa ya da çekim zamanı PX4'ün "şimdi"sinden ilerideyse PX4 yöntem 1'e döner (`gecikme_yontem = 1`). Fark, saat eşlemenin kalitesini gösterir (**Karar**).
 - PX4 toplam gecikmeyi `TAKIP_DRM` ile Pi'ye geri gönderir (**Karar**); Pi kendi kaydındaki oturum no + sıra no ile eşleştirip hat süresini (t3 − t2) de hesaplayabilir.
 - **Hat gecikmesinin (t2 → t3) ölçümü (Karar Ö3, 2026-12-13), iki aşama:**
-  - **Aşama 1, bu spec'in ekip üyesi paketinde (PX4'e kod gerekmez):** t3 − t2 tek başına saat farkı ile hat gecikmesinin toplamıdır; ikisi ayrılamaz. Bu yüzden ilk ölçüm saat farkı gerektirmeyen yolla yapılır: Pi 5'teki test programı Pixhawk 6C'ye 10 dakika boyunca 10 Hz TIMESYNC sorusu gönderir ve her cevabın gidiş-dönüş süresini kaydeder. Hat gecikmesi ≈ gidiş-dönüş / 2 (router dahil). Rapor: ortanca, %95'lik değer, en büyük. `KISI_BRG` (112 bayt) ile TIMESYNC (30 bayt) arasındaki iletim farkı (82 × 10 bit / 921 600 ≈ 0,9 ms) hesapla eklenir. Sonuç forma yazılır **D14**.
+  - **Aşama 1, bu spec'in ekip üyesi paketinde (PX4'e kod gerekmez):** t3 − t2 tek başına saat farkı ile hat gecikmesinin toplamıdır; ikisi ayrılamaz. Bu yüzden ilk ölçüm saat farkı gerektirmeyen yolla yapılır: Pi 5'teki test programı Pixhawk 6C'ye 10 dakika boyunca 10 Hz TIMESYNC sorusu gönderir ve her cevabın gidiş-dönüş süresini kaydeder. Hat gecikmesi ≈ gidiş-dönüş / 2 (router dahil). Rapor: ortanca, %95'lik değer, en büyük. `KISI_BRG` (112 bayt) ile TIMESYNC (30 bayt) arasındaki iletim farkı (82 × 10 bit / 921 600 ≈ 0,9 ms) hesapla eklenir. Sonuç forma yazılır **D14**. (SITL'de görüldü: MAVLink 2 sondaki sıfırları kırptığı için gerçek TIMESYNC paketi ≈ 26 bayt, fark ≈ 0,93 ms; program gerçek boyutu kullanır.)
   - **Aşama 2, m23:** `TAKIP_DRM` PX4'te yazıldıktan sonra her `KISI_BRG` için hat gecikmesi = t3 − (t2 + saat farkı); Aşama 1 ile karşılaştırılır. Sınır: hat ≈ 1–3 ms, saat eşleme hatası ≈ 1 ms; mesaj başına değer kabadır.
   - Ayrı spec gerekmez.
 - Gecikme telafisi bu sürümde yoktur (kapsam dışı).
@@ -601,10 +601,11 @@ Aynı örnek mesajlar iki repoda sınanır: Vision'da pytest (alanlardan pakete 
 - Görülecekler: (a) PX4'te `debug_array` konusunda `KISI_BRG`, kimlik 1 ve gönderilen değerler; (b) ULog'da aynı kayıtlar; (c) gönderilen / alınan mesaj sayısı; (d) yankı isteği öncesi geri gelen `KISI_BRG`, istekten sonra gelmediği; (e) `SET_MESSAGE_INTERVAL`'in HEARTBEAT için reddedildiği ve `mavlink stream` ile 5 Hz olduğu (D4).
 - **Düzeltme (Karar Ö19, 2026-12-13):** `debug_array` varsayılan olarak loglanmaz; yalnız `SDLOG_PROFILE`'ın 5. biti (Debug) açıkken loglanır (`src/modules/logger/logged_topics.cpp:289-294, 569-570`; varsayılan 1, `logger/module.yaml:71-104`; SITL 131, `init.d-posix/rcS:182`). Doğrulamada bu bit açılır (SITL'de 163). Uçuşta ham girdinin kaydı `auto_follow_status` üzerinden olur (m15).
 - Sonuçlar bu spec'in `implementation/` klasörüne yazılır; `.ulg` dosyası repoya girmez.
+- **Sonuç (2026-12-13): (a)–(e) geçti**; `TAKIP_DRM`'nin 10 Hz sürmesi m15'e kaldı. Ayrıntı: [`implementation/01-laptop-sitl-dogrulamasi.md`](implementation/01-laptop-sitl-dogrulamasi.md). Uyumlu sürüm etiketi `tez-icd-sitl-1`.
 
 ### 7.4 mavlink-router sürümü ve Trixie doğrulaması (Açık → Karar Ö17)
 
-- Öneri: mavlink-router **v4** etiketi (projenin son yayını; https://github.com/mavlink-router/mavlink-router/releases), kaynaktan derleme. Kullanılmadan önce etiket ve commit özeti `Autopilot/tez/env/VERSIONS.md`'ye, özeti `docs/02-ortak-yazilim-surumleri.md` ve `agent-os/product/tech-stack.md`'ye aynı PR'da yazılır (kural 4). Laptopta (SITL) ve Pi'de aynı sürüm kullanılır.
+- **Kesin (2026-12-13):** mavlink-router **v4** (`42529d55b6`) etiketi (projenin son yayını; https://github.com/mavlink-router/mavlink-router/releases), kaynaktan derleme. Kullanılmadan önce etiket ve commit özeti `Autopilot/tez/env/VERSIONS.md`'ye, özeti `docs/02-ortak-yazilim-surumleri.md` ve `agent-os/product/tech-stack.md`'ye aynı PR'da yazılır (kural 4). Laptopta (SITL) ve Pi'de aynı sürüm kullanılır. Laptopta derlendi ve sürüm dosyalarına yazıldı; dosyalar Vision `pi/mavlink-router/`.
 - Pi OS Trixie'de doğrulanacaklar **D3**: derleme ve kurulum; systemd servisi ve otomatik yeniden başlama; seri uç 921600; Bölüm 2.3'teki uçlar; bir program kapalıyken diğerlerinin çalışması; yerel uçlar arası iletim; çıkış süzgeci; en az 30 dakikalık kesintisiz çalışma.
 - **Doğrulama donanımı (Karar, 2026-12-13; 2026-12-08 tarihli "Pi 3B" kararının yerine geçer):** Repo sorumlusunun elinde Raspberry Pi ve Pixhawk yoktur. İş ikiye bölünür:
   - **Laptop (bu spec'in görevi):** mavlink-router laptopa kurulur, PX4 ucu Gazebo Harmonic SITL'e (UDP 14540) bağlanır. D4 (Bölüm 7.3), D3'ün donanım gerektirmeyen maddeleri (ayar dosyası, uçlar arası iletim, bir program kapalıyken diğerlerinin çalışması, çıkış süzgeci) ve Ö17'deki etiket/derleme kontrolü burada yapılır.
@@ -684,6 +685,7 @@ ICD bir standarttır; mevcut mesajlaşma buna göre yeniden yazılır. Her uyarl
 | Vision `origin/ozellik/m24-osd` | Spec'in Varsayımlar bölümü | ICD'ye göre: ayrı program + uç 14602, `TAKIP_DRM` alanları, HEARTBEAT yöntemi, eski terimler | Yusuf Kurt (D9) |
 | Çatı `agent-os-profilleri/auto-follow/standards/python/companion.md` | "MAVLink bağlantısı" satırı | `udp:127.0.0.1:14540 ↔ /dev/ttyAMA0` yerine router uçları (Bölüm 2.3) | Repo sorumlusu |
 | Autopilot ve Vision (derlenmiş standartlar) | `agent-os/standards/` | `terimler.md`, `haberlesme.md` ve güncellenen `companion.md` alt repolara derlenir (`kurulum/agent-os-derle.sh`) | Repo sorumlusu |
+| Vision m24 (OSD), m26 (kayıt) ve MAVLink okuyan her Pi programı | pymavlink sözlük seçimi | `pymavlink.dialects.v20.development` kullanılır, `common` değil: pymavlink 2.4.50'nin `common`'ında PX4 v1.17.0'ın gönderdiği `AVAILABLE_MODES` (435) ve `CURRENT_MODE` (436) yok (SITL'de görüldü; `vision.icd` bu sözlüğü kullanır). OSD parametre okurken cevap gelmezse birkaç saniye arayla yineler: PX4 aynı parametrenin art arda okunmasına her zaman cevap vermiyor (router'sız da aynı) | m24, m26 sorumluları |
 | Çatı ve Autopilot sürüm dosyaları | `VERSIONS.md`, `docs/02-ortak-yazilim-surumleri.md`, `agent-os/product/tech-stack.md` | mavlink-router sürümü; "Pi ↔ Pixhawk haberleşme yöntemi ve ICD" satırının "Kesin"e alınması | Repo sorumlusu |
 
 ## 10. Varsayımlar
@@ -711,8 +713,8 @@ m03 (frame ortak spec'i) yazılana kadar geçerlidir; m03 yazılınca ICD ona g�
 | A6 | PX4'ün `tilt_deg`'i kontrolde nasıl kullanacağı (ör. takip açısı parametresinin yerine) | m13 / m15 |
 | D1 | Pi 5'te UART, pinler, `config.txt` ayarı, 921600 baud | Ekip üyesinin doğrulama paketi (Bölüm 7.4) |
 | D2 | TELEM2 pin 1 / 4 / 5 sırası | Holybro pin şeması; ekip üyesinin doğrulama paketi (Bölüm 7.4) |
-| D3 | mavlink-router: Trixie'de derleme, ayar yazımı, yerel uçlar arası iletim, çıkış süzgeci, kararlılık | Bu spec'in görevi |
-| D4 | SITL: yankı isteği yalnız yankıyı kapatıyor; HEARTBEAT isteği reddediliyor; `mavlink stream` ile 5 Hz | Bu spec'in görevi (7.3) + m15 |
+| D3 | mavlink-router: Trixie'de derleme, ayar yazımı, yerel uçlar arası iletim, çıkış süzgeci, kararlılık | **Laptop kısmı geçti (2026-12-13)**: ayar yazımı, uçlar arası iletim, bir program kapalıyken diğerleri, router yeniden başlama, çıkış süzgeci (`implementation/01`). Trixie'de derleme, servis, 30 dk: ekip üyesinin paketi |
+| D4 | SITL: yankı isteği yalnız yankıyı kapatıyor; HEARTBEAT isteği reddediliyor; `mavlink stream` ile 5 Hz | **SITL kısmı geçti (2026-12-13)**; `TAKIP_DRM`'nin yankı kapatıldıktan sonra sürmesi m15 |
 | D5 | Yeni stream ve alanların flash maliyeti | m15 |
 | D6 | 6C firmware'inde `CONSTRAINED_FLASH` kapalı, işleyici derli | m14, m23 |
 | D7 | Kamera sensör zaman damgasının Pi saatine bağlanması | m12 / m23 |

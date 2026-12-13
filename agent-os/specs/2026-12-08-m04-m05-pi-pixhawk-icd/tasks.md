@@ -40,10 +40,10 @@ Toplam: 10 görev grubu (0–9), 73 alt görev.
 **Repo:** Vision, Autopilot (çatı branch'i zaten var: `ozellik/m04-m05-pi-pixhawk-icd`)
 **Bağımlılık:** yok
 
-- [ ] 0.0 Branch'leri hazırla
-  - [ ] 0.1 Her repoda durumu kontrol et: `git -C Vision status -sb`, `git -C Autopilot status -sb`. `main`'deyse commit atma; kullanıcıdan `ozellik/m04-m05-pi-pixhawk-icd` branch'ini açmasını iste (ya da onayıyla aç)
-  - [ ] 0.2 Autopilot'ta `tez/pin/verify_pin.sh --worktree` geçiyor; PX4 v1.17.0 kilidine bu spec'te dokunulmayacak (yalnız `tez/env/VERSIONS.md` değişir; izinli yol olduğunu `tez/pin/allowed-paths.txt`'ten kontrol et)
-  - [ ] 0.3 Vision'da `.venv` sabit sürümlerle kurulu (`requirements/laptop.txt`); `pytest -q` ve `ruff check .` başlangıçta yeşil
+- [x] 0.0 Branch'leri hazırla
+  - [x] 0.1 Her repoda durumu kontrol et: `git -C Vision status -sb`, `git -C Autopilot status -sb`. `main`'deyse commit atma; kullanıcıdan `ozellik/m04-m05-pi-pixhawk-icd` branch'ini açmasını iste (ya da onayıyla aç)
+  - [x] 0.2 Autopilot'ta `tez/pin/verify_pin.sh --worktree` geçiyor; PX4 v1.17.0 kilidine bu spec'te dokunulmayacak (yalnız `tez/env/VERSIONS.md` değişir; izinli yol olduğunu `tez/pin/allowed-paths.txt`'ten kontrol et)
+  - [x] 0.3 Vision'da `.venv` sabit sürümlerle kurulu (`requirements/laptop.txt`); `pytest -q` ve `ruff check .` başlangıçta yeşil
 
 **Kabul ölçütleri:**
 - Vision ve Autopilot'ta `ozellik/m04-m05-pi-pixhawk-icd` branch'i var; hiçbir repoda `main`'e commit atılmadı
@@ -57,16 +57,16 @@ Toplam: 10 görev grubu (0–9), 73 alt görev.
 **Repo:** çatı (bu spec klasörü) · **Spec:** 3.2, 3.3, 4.2, 5.4, 6.1, 6.3, 7.1, 7.2 · **Karar:** Ö2, Ö3, Ö4, Ö12, Ö20
 **Bağımlılık:** yok
 
-- [ ] 1.0 TV1–TV14'ü tam sayılarla yaz
-  - [ ] 1.1 Biçimi seç ve dosya başına gerekçesini yaz. Öneri: YAML (`.nan` ile NaN yazılabilir, yorum alır; PyYAML 6.0.3 Vision'da zaten sabit). Autopilot tarafı m15'te vektörleri C++ sabitlerine elle kopyalar (7.1: sabitler her repoda kendi kodunda)
-  - [ ] 1.2 Dosya başlığı: `icd_surum: 1`, kaynak spec yolu, tarih, "alt repolara kopyalanır, kopyaya ICD sürümü yazılır" notu
-  - [ ] 1.3 `KISI_BRG` vektörleri (TV1–TV12): her biri için 20 alanın hepsi (indeks 0–19, sayı ya da `.nan`), `name`, `array_id`, `time_usec`; ayrılmış 20–57 yazılmaz (0 kabul edilir)
-  - [ ] 1.4 PX4 kararı için bağlam alanları: "PX4 şimdi" [µs], varış zamanı [µs], önceki kabul edilen `oturum_no`/`sira_no`, `AF_NORM_TOL = 0,1`, zaman aşımı 0,5 s. TV5, TV6, TV7 iki mesajlık dizi olarak yazılır (önceki + yeni)
-  - [ ] 1.5 Beklenen sonuçlar: `kontrol_sonuc` kodu (6.3 sırasıyla), kabulde `gecikme_yontem` (TV1 → 2, TV4 → 1), paket boyutu (TV1: 112 bayt; TV13: 124 bayt), TV12 bölme/birleştirme (12 345,678901 s → 12345 / 678901)
-  - [ ] 1.6 `TAKIP_DRM` vektörleri (TV13, TV14): 23 alanın hepsi; TV14'te indeks 14–22 NaN, `son_oturum_no = 0`; beklenen: Pi tarafı çözümleme ve "veri yok"
-  - [ ] 1.7 Elle kontrol tablosu (dosyanın sonunda yorum olarak): her vektörde normlar (TV1: 0,8² + 0,6² = 1; TV10: norm 1,2), çekim zamanı ile "PX4 şimdi" arasındaki fark, sıra farkı (TV5: (0 − 16 777 215) mod 2²⁴ = 1). Vektör, kontrol sırasında yalnız **bir** kontrolü bozacak şekilde seçilir (ör. TV11 yaş 600 ms ama diğer her şey geçerli)
-  - [ ] 1.8 Gözden geçirme: her TV, 7.2 tablosundaki satırla birebir aynı mı; adlar `terimler.md`'ye uygun mu
-  - [ ] 1.9 Commit (çatı): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 1 — test vektörleri TV1–TV14`
+- [x] 1.0 TV1–TV14'ü tam sayılarla yaz
+  - [x] 1.1 Biçimi seç ve dosya başına gerekçesini yaz. Öneri: YAML (`.nan` ile NaN yazılabilir, yorum alır; PyYAML 6.0.3 Vision'da zaten sabit). Autopilot tarafı m15'te vektörleri C++ sabitlerine elle kopyalar (7.1: sabitler her repoda kendi kodunda)
+  - [x] 1.2 Dosya başlığı: `icd_surum: 1`, kaynak spec yolu, tarih, "alt repolara kopyalanır, kopyaya ICD sürümü yazılır" notu
+  - [x] 1.3 `KISI_BRG` vektörleri (TV1–TV12): her biri için 20 alanın hepsi (indeks 0–19, sayı ya da `.nan`), `name`, `array_id`, `time_usec`; ayrılmış 20–57 yazılmaz (0 kabul edilir)
+  - [x] 1.4 PX4 kararı için bağlam alanları: "PX4 şimdi" [µs], varış zamanı [µs], önceki kabul edilen `oturum_no`/`sira_no`, `AF_NORM_TOL = 0,1`, zaman aşımı 0,5 s. TV5, TV6, TV7 iki mesajlık dizi olarak yazılır (önceki + yeni)
+  - [x] 1.5 Beklenen sonuçlar: `kontrol_sonuc` kodu (6.3 sırasıyla), kabulde `gecikme_yontem` (TV1 → 2, TV4 → 1), paket boyutu (TV1: 112 bayt; TV13: 124 bayt), TV12 bölme/birleştirme (12 345,678901 s → 12345 / 678901)
+  - [x] 1.6 `TAKIP_DRM` vektörleri (TV13, TV14): 23 alanın hepsi; TV14'te indeks 14–22 NaN, `son_oturum_no = 0`; beklenen: Pi tarafı çözümleme ve "veri yok"
+  - [x] 1.7 Elle kontrol tablosu (dosyanın sonunda yorum olarak): her vektörde normlar (TV1: 0,8² + 0,6² = 1; TV10: norm 1,2), çekim zamanı ile "PX4 şimdi" arasındaki fark, sıra farkı (TV5: (0 − 16 777 215) mod 2²⁴ = 1). Vektör, kontrol sırasında yalnız **bir** kontrolü bozacak şekilde seçilir (ör. TV11 yaş 600 ms ama diğer her şey geçerli)
+  - [x] 1.8 Gözden geçirme: her TV, 7.2 tablosundaki satırla birebir aynı mı; adlar `terimler.md`'ye uygun mu
+  - [x] 1.9 Commit (çatı): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 1 — test vektörleri TV1–TV14`
 
 **Kabul ölçütleri:**
 - 14 vektörün hepsi dosyada, her alanı açık değerli (boş yer yok); beklenen kod 7.2 ile aynı
@@ -77,22 +77,22 @@ Toplam: 10 görev grubu (0–9), 73 alt görev.
 **Repo:** Vision · **Spec:** 2.3, 2.4, 3.1–3.3, 4.2, 4.3 (çözüm parça 4), 7.1, 7.2 · **Karar:** Ö2, Ö3, Ö7, Ö11, Ö12, Ö20
 **Bağımlılık:** Görev grubu 1
 
-- [ ] 2.0 ICD modülünü ve testlerini tamamla
-  - [ ] 2.1 En fazla 8 odaklı test yaz: `tests/test_icd.py` (parametreli TV testi tek test sayılır)
+- [x] 2.0 ICD modülünü ve testlerini tamamla
+  - [x] 2.1 En fazla 8 odaklı test yaz: `tests/test_icd.py` (parametreli TV testi tek test sayılır)
     - TV1–TV12: alanlar → `DEBUG_FLOAT_ARRAY` → bayt → geri; NaN'lar NaN, sayılar float32 eşit
     - TV1 paketi 112 bayt, TV13 paketi 124 bayt (MAVLink 2 sondaki sıfır kırpması dahil)
     - TV12: çekim zamanı bölme ve birleştirme hatasız
     - TV13 çözülüyor; TV14 "veri yok" olarak çözülüyor (indeks 14–22 → `None`)
     - Süzgeç: kaynak 1/191 olan ya da `name = KISI_BRG` / `array_id = 1` olan 350 kimlikli mesaj `TAKIP_DRM` sayılmıyor (yankı, 4.3); `icd_surum = 2` olan `TAKIP_DRM` kullanılmıyor ve bu görünür (7.1)
     - Vektör kopyasının başındaki ICD sürümü modüldeki sürüm sabitiyle aynı
-  - [ ] 2.2 Vektör kopyası: `tests/veri/icd_v1_test_vektorleri.yaml` (asıl kopyadan birebir; başta ICD sürümü, kaynak, kopya tarihi)
-  - [ ] 2.3 `src/vision/icd.py`: sabitler (sürüm, iki mesajın alan indeksleri, `name`/`array_id`, UDP uçları 14601–14604, compid 191/157/155/25, zaman aşımları 0,5 s / 1,0 s / 0,2 s / 500 ms), her sabit bloğunun yanında `# ICD sürüm 1` yorumu
-  - [ ] 2.4 Paketleme: `KISI_BRG` alanlarından mesaj üretme (`name` en fazla 9 karakter, ayrılmış alanlar 0), çekim zamanını bölme/birleştirme (3.2 Ö3). Çözümleme: `TAKIP_DRM` (kaynak 1/1 + ad + `array_id` + sürüm süzgeci, NaN → "veri yok")
+  - [x] 2.2 Vektör kopyası: `tests/veri/icd_v1_test_vektorleri.yaml` (asıl kopyadan birebir; başta ICD sürümü, kaynak, kopya tarihi)
+  - [x] 2.3 `src/vision/icd.py`: sabitler (sürüm, iki mesajın alan indeksleri, `name`/`array_id`, UDP uçları 14601–14604, compid 191/157/155/25, zaman aşımları 0,5 s / 1,0 s / 0,2 s / 500 ms), her sabit bloğunun yanında `# ICD sürüm 1` yorumu
+  - [x] 2.4 Paketleme: `KISI_BRG` alanlarından mesaj üretme (`name` en fazla 9 karakter, ayrılmış alanlar 0), çekim zamanını bölme/birleştirme (3.2 Ö3). Çözümleme: `TAKIP_DRM` (kaynak 1/1 + ad + `array_id` + sürüm süzgeci, NaN → "veri yok")
     - pymavlink 2.4.50; MAVLink 2 için `pymavlink.dialects.v20.common` doğrudan kullanılır (ortam değişkenine bağlı kalınmaz)
     - Vision'ın kendi ön doğrulaması (göndermeden önce kutu sırası vb.) m12'nin işidir; burada yazılmaz
-  - [ ] 2.5 Ad kontrolü: yeni adlarda "hedef/target/los" yok (`terimler.md`); docstring'lerde ICD sürümü ve spec yolu (yalnız metin olarak, dosya okunmaz)
-  - [ ] 2.6 Yalnız bu testleri çalıştır: `pytest -q tests/test_icd.py`; ardından `ruff check .` ve `ruff format --check .`
-  - [ ] 2.7 Commit (Vision): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 2 — ICD sabitleri, paketleme ve test vektörleri`
+  - [x] 2.5 Ad kontrolü: yeni adlarda "hedef/target/los" yok (`terimler.md`); docstring'lerde ICD sürümü ve spec yolu (yalnız metin olarak, dosya okunmaz)
+  - [x] 2.6 Yalnız bu testleri çalıştır: `pytest -q tests/test_icd.py`; ardından `ruff check .` ve `ruff format --check .`
+  - [x] 2.7 Commit (Vision): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 2 — ICD sabitleri, paketleme ve test vektörleri`
 
 **Kabul ölçütleri:**
 - `tests/test_icd.py` geçiyor (Python 3.12; CI'da 3.12 ve 3.13)
@@ -108,17 +108,17 @@ Toplam: 10 görev grubu (0–9), 73 alt görev.
 **Repo:** Autopilot (`tez/env/VERSIONS.md`), Vision (`requirements/pi.txt`), çatı (`docs/02-ortak-yazilim-surumleri.md`, `agent-os/product/tech-stack.md`) · **Spec:** 7.4 · **Karar:** Ö17 · **Doğrulama:** D3 (derleme kısmı, laptop)
 **Bağımlılık:** Görev grubu 0
 
-- [ ] 3.0 Etiketi doğrula, derle, sürümü dört yere yaz
-  - [ ] 3.1 Etiketi kontrol et: https://github.com/mavlink-router/mavlink-router/releases ve `git ls-remote --tags` ile `v4` etiketinin commit özetini al; adres ve tarih sonuç dokümanına yazılır
-  - [ ] 3.2 Derleme bağımlılıklarını belirle (proje README'si; meson, ninja, pkg-config, g++ ve mavlink alt modülü) ve laptopta apt'den gelen sürümlerini oku (`dpkg-query -W`). Bunlar da yeni araçtır: sürümleriyle `VERSIONS.md`'ye yazılmadan kullanılmaz (kural 4)
-  - [ ] 3.3 Kaynağı repo dışında bir klasöre al (`git clone --branch v4 --recurse-submodules`), derle ve kur; `mavlink-routerd --version` çıktısını kaydet. Derleme klasörü hiçbir repoya girmez
-  - [ ] 3.4 Sürümü yaz (kural 4; birbirine bağlantı veren üç ayrı PR, aynı anda birleştirilir; çatı PR'ı = bu spec'in PR'ı):
+- [x] 3.0 Etiketi doğrula, derle, sürümü dört yere yaz
+  - [x] 3.1 Etiketi kontrol et: https://github.com/mavlink-router/mavlink-router/releases ve `git ls-remote --tags` ile `v4` etiketinin commit özetini al; adres ve tarih sonuç dokümanına yazılır
+  - [x] 3.2 Derleme bağımlılıklarını belirle (proje README'si; meson, ninja, pkg-config, g++ ve mavlink alt modülü) ve laptopta apt'den gelen sürümlerini oku (`dpkg-query -W`). Bunlar da yeni araçtır: sürümleriyle `VERSIONS.md`'ye yazılmadan kullanılmaz (kural 4)
+  - [x] 3.3 Kaynağı repo dışında bir klasöre al (`git clone --branch v4 --recurse-submodules`), derle ve kur; `mavlink-routerd --version` çıktısını kaydet. Derleme klasörü hiçbir repoya girmez
+  - [x] 3.4 Sürümü yaz (kural 4; birbirine bağlantı veren üç ayrı PR, aynı anda birleştirilir; çatı PR'ı = bu spec'in PR'ı):
     - `Autopilot/tez/env/VERSIONS.md`: mavlink-router v4 + commit özeti + "kaynaktan derleme" + derleme bağımlılıklarının sürümleri; "Sürüm kontrolü" bölümüne `mavlink-routerd --version`
     - `Vision/requirements/pi.txt`: pip dışı paketler yorum bloğuna mavlink-router v4 (Pi'de kaynaktan derlenir; Trixie sürümleri Görev grubu 8'de eklenir)
     - `docs/02-ortak-yazilim-surumleri.md`: ekip özeti satırı (sade dil)
     - `agent-os/product/tech-stack.md`: Bölüm 6'ya mavlink-router satırı **(S4: ürün planını yalnız repo sorumlusu günceller; değişiklik hazırlanır, onayı ona bırakılır)**
-  - [ ] 3.5 Kontrol: dört dosyada sürüm ve commit özeti aynı; Autopilot'ta `tez/pin/verify_pin.sh --worktree` hâlâ geçiyor
-  - [ ] 3.6 Commit (her repoda ayrı): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 3 — mavlink-router v4 sürümü`
+  - [x] 3.5 Kontrol: dört dosyada sürüm ve commit özeti aynı; Autopilot'ta `tez/pin/verify_pin.sh --worktree` hâlâ geçiyor
+  - [x] 3.6 Commit (her repoda ayrı): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 3 — mavlink-router v4 sürümü`
 
 **Kabul ölçütleri:**
 - `mavlink-routerd --version` laptopta v4 etiketini/commit'ini gösteriyor
@@ -129,19 +129,19 @@ Toplam: 10 görev grubu (0–9), 73 alt görev.
 **Repo:** Vision (`pi/mavlink-router/`) · **Spec:** 2.1–2.4, 6.4, 6.5, 6.6, 7.4 · **Karar:** Ö7, Ö16, Ö17 · **Doğrulama:** D3 (ayar yazımı)
 **Bağımlılık:** Görev grubu 3 (seçilen sürümün ayar sözdizimi), Görev grubu 2 (sabitler)
 
-- [ ] 4.0 Pi ve SITL için router dosyalarını hazırla
-  - [ ] 4.1 En fazla 6 odaklı test yaz: `tests/test_mavlink_router_dosyalari.py` (mevcut `tests/test_servis_dosyalari.py` kalıbı: dosya `configparser` ile okunur, gerçek systemd/router çalıştırılmaz)
+- [x] 4.0 Pi ve SITL için router dosyalarını hazırla
+  - [x] 4.1 En fazla 6 odaklı test yaz: `tests/test_mavlink_router_dosyalari.py` (mevcut `tests/test_servis_dosyalari.py` kalıbı: dosya `configparser` ile okunur, gerçek systemd/router çalıştırılmaz)
     - İki ayar dosyasında program uçları 127.0.0.1:14601–14604 ve bu değerler `vision.icd` sabitleriyle aynı
     - Pi ayarında PX4 ucu `/dev/ttyAMA0`, 921600, akış kontrolü yok; SITL ayarında PX4 ucu UDP 14540
     - PX4 ucunun çıkış süzgecindeki mesaj kimlikleri 6.6 serbest listesiyle aynı: `HEARTBEAT` 0, `PARAM_REQUEST_READ` 20, `COMMAND_LONG` 76, `TIMESYNC` 111, `DEBUG_FLOAT_ARRAY` 350
     - Servis dosyasında otomatik yeniden başlama var; `kur.sh` `bash -n` ile hatasız ve `v4` etiketini kullanıyor
-  - [ ] 4.2 `main-sitl.conf` ve `main-pi.conf`: v4 belgesindeki sözdizimiyle (ayar adları sürümden okunur, tahmin edilmez). Router program uçlarına **kendisi gönderir** (sabit adres/port), program o portta dinler (2.3). Ayar adının v4'te olup olmadığı belirsizse not düşülür, Görev grubu 6'da denenir
-  - [ ] 4.3 Çıkış süzgeci (Ö16): v4'te mesaj kimliğine göre çıkış süzgeci varsa PX4 ucuna yazılır. Bilinen sınır yoruma yazılır: süzgeç mesaj **kimliğine** bakar; `COMMAND_LONG` içindeki komut türünü (mod değiştirme, arm) ayıramaz, bu kural programlarda kalır
-  - [ ] 4.4 `mavlink-router.service`: `Restart=` ve `RestartSec=` ile otomatik yeniden başlama, seri port izni (dialout). **Sistem servisi mi kullanıcı servisi mi (S3)**: Vision'daki diğer servisler kullanıcı servisi; kullanıcı servisi oturum açılmadan başlamaz (`loginctl enable-linger` gerekir). Öneri: sistem servisi; karar repo sorumlusunda
-  - [ ] 4.5 `kur.sh`: Trixie'de apt bağımlılıkları (sürümleri ekrana yazar), `v4` etiketini klonlama ve derleme, ayar dosyasını `/etc/mavlink-router/` altına kopyalama, servisi etkinleştirme. Kurulum betiği ne yaptığını her adımda sade Türkçe yazar
-  - [ ] 4.6 `README.md`: dosyaların ne işe yaradığı, SITL ve Pi farkı (yalnız PX4 ucu), kurulum komutları (sade dil, ekip git'e yeni başlıyor)
-  - [ ] 4.7 Yalnız bu testleri çalıştır: `pytest -q tests/test_mavlink_router_dosyalari.py`; `ruff check .`
-  - [ ] 4.8 Commit (Vision): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 4 — mavlink-router ayar ve servis dosyaları`
+  - [x] 4.2 `main-sitl.conf` ve `main-pi.conf`: v4 belgesindeki sözdizimiyle (ayar adları sürümden okunur, tahmin edilmez). Router program uçlarına **kendisi gönderir** (sabit adres/port), program o portta dinler (2.3). Ayar adının v4'te olup olmadığı belirsizse not düşülür, Görev grubu 6'da denenir
+  - [x] 4.3 Çıkış süzgeci (Ö16): v4'te mesaj kimliğine göre çıkış süzgeci varsa PX4 ucuna yazılır. Bilinen sınır yoruma yazılır: süzgeç mesaj **kimliğine** bakar; `COMMAND_LONG` içindeki komut türünü (mod değiştirme, arm) ayıramaz, bu kural programlarda kalır
+  - [x] 4.4 `mavlink-router.service`: `Restart=` ve `RestartSec=` ile otomatik yeniden başlama, seri port izni (dialout). **Sistem servisi mi kullanıcı servisi mi (S3)**: Vision'daki diğer servisler kullanıcı servisi; kullanıcı servisi oturum açılmadan başlamaz (`loginctl enable-linger` gerekir). Öneri: sistem servisi; karar repo sorumlusunda
+  - [x] 4.5 `kur.sh`: Trixie'de apt bağımlılıkları (sürümleri ekrana yazar), `v4` etiketini klonlama ve derleme, ayar dosyasını `/etc/mavlink-router/` altına kopyalama, servisi etkinleştirme. Kurulum betiği ne yaptığını her adımda sade Türkçe yazar
+  - [x] 4.6 `README.md`: dosyaların ne işe yaradığı, SITL ve Pi farkı (yalnız PX4 ucu), kurulum komutları (sade dil, ekip git'e yeni başlıyor)
+  - [x] 4.7 Yalnız bu testleri çalıştır: `pytest -q tests/test_mavlink_router_dosyalari.py`; `ruff check .`
+  - [x] 4.8 Commit (Vision): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 4 — mavlink-router ayar ve servis dosyaları`
 
 **Kabul ölçütleri:**
 - Testler geçiyor; ayar dosyaları Bölüm 2.3 uç tablosuyla ve 6.6 serbest listesiyle birebir aynı
@@ -152,21 +152,21 @@ Toplam: 10 görev grubu (0–9), 73 alt görev.
 **Repo:** Vision (`src/vision/icd_dogrulama.py`) · **Spec:** 2.2 (kural 3, 4), 2.4, 4.1 (HEARTBEAT, `SET_MESSAGE_INTERVAL`), 4.3, 5.2, 5.4 (Aşama 1), 6.4 · **Karar:** Ö3, Ö10, Ö11, Ö13 · **Doğrulama:** D3, D4, D14
 **Bağımlılık:** Görev grubu 2
 
-- [ ] 5.0 Laptop ve Pi'de aynı çalışan test programını yaz
-  - [ ] 5.1 En fazla 6 odaklı test yaz: `tests/test_icd_dogrulama.py` (bağlantı taklit edilir, ağ/seri port yok)
+- [x] 5.0 Laptop ve Pi'de aynı çalışan test programını yaz
+  - [x] 5.1 En fazla 6 odaklı test yaz: `tests/test_icd_dogrulama.py` (bağlantı taklit edilir, ağ/seri port yok)
     - Gidiş-dönüş istatistiği: bilinen listede ortanca, %95'lik değer, en büyük doğru; +0,9 ms iletim farkı (82 × 10 / 921 600 s) eklenmiş hat gecikmesi tahmini doğru
     - TIMESYNC cevabı yalnız kaynak 1/1 **ve** `ts1` programın gönderdiği değerse sayılıyor
     - `gonder` alt komutu TV1'i her mesajda `sira_no` 1 artırarak üretiyor; `oturum_no` 1 … 16 777 215 aralığında
     - Dinleyici, kaynağa ve `name`'e göre ayırıyor: kaynak 1/1 `KISI_BRG` = yankı, kaynak 1/191 `KISI_BRG` = uçlar arası iletim
-  - [ ] 5.2 `gonder`: compid 191, tür 18 heartbeat 1 Hz; TV1 10 Hz (vektör dosyasından değil, `vision.icd` ile üretilir; çalışırken çatıyı okumaz); gönderilen mesaj sayısını sonda yazar. Seçenekler:
+  - [x] 5.2 `gonder`: compid 191, tür 18 heartbeat 1 Hz; TV1 10 Hz (vektör dosyasından değil, `vision.icd` ile üretilir; çalışırken çatıyı okumaz); gönderilen mesaj sayısını sonda yazar. Seçenekler:
     - `--yanki-kapat`: `SET_MESSAGE_INTERVAL(350, −1)`, `COMMAND_ACK` bekler, en fazla 3 yineleme (6.4 adım 4)
     - `--heartbeat-istegi`: `SET_MESSAGE_INTERVAL(0, 200 000 µs)` gönderir, gelen `COMMAND_ACK` sonucunu yazar (Ö10: reddedilmesi beklenir)
     - `--baglanti` (varsayılan `udpin:127.0.0.1:14601`), `--sure`
-  - [ ] 5.3 `dinle`: verilen uçta (14602, 14603 ya da 14604) gelen mesajları kaynak sysid/compid + mesaj kimliği + (350 için) `name`/`array_id` bazında sayar, saniyedeki hızı ve en uzun boşluğu yazar; `--sure` sonunda özet. 30 dakikalık kararlılık testi bu alt komutla yapılır
-  - [ ] 5.4 `zaman-olc` (D14 Aşama 1): 10 Hz TIMESYNC sorusu (`tc1 = 0`, `ts1` = Pi tekdüze saati [ns]), varsayılan 600 s; her cevabın gidiş-dönüşü; sonda ortanca / %95 / en büyük, kaybolan cevap sayısı ve hat gecikmesi ≈ gidiş-dönüş / 2 + 0,9 ms. Ham ölçümler repo dışındaki bir klasöre CSV olarak yazılır (kural 9). PX4'ün kendi sorularına cevap vermez (ölçümü yalnız kendi sorusu belirler; davranış dosyada yorumla açıklanır)
-  - [ ] 5.5 Kural 3 ve 4 notu: `gonder` ve `zaman-olc` gönderici rolündedir, 14601'i kullanır ve **aynı anda çalıştırılmaz**; README ve programın yardım metninde yazılı
-  - [ ] 5.6 Yalnız bu testleri çalıştır: `pytest -q tests/test_icd_dogrulama.py`; `ruff check .`, `ruff format --check .`
-  - [ ] 5.7 Commit (Vision): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 5 — ICD test programları`
+  - [x] 5.3 `dinle`: verilen uçta (14602, 14603 ya da 14604) gelen mesajları kaynak sysid/compid + mesaj kimliği + (350 için) `name`/`array_id` bazında sayar, saniyedeki hızı ve en uzun boşluğu yazar; `--sure` sonunda özet. 30 dakikalık kararlılık testi bu alt komutla yapılır
+  - [x] 5.4 `zaman-olc` (D14 Aşama 1): 10 Hz TIMESYNC sorusu (`tc1 = 0`, `ts1` = Pi tekdüze saati [ns]), varsayılan 600 s; her cevabın gidiş-dönüşü; sonda ortanca / %95 / en büyük, kaybolan cevap sayısı ve hat gecikmesi ≈ gidiş-dönüş / 2 + 0,9 ms. Ham ölçümler repo dışındaki bir klasöre CSV olarak yazılır (kural 9). PX4'ün kendi sorularına cevap vermez (ölçümü yalnız kendi sorusu belirler; davranış dosyada yorumla açıklanır)
+  - [x] 5.5 Kural 3 ve 4 notu: `gonder` ve `zaman-olc` gönderici rolündedir, 14601'i kullanır ve **aynı anda çalıştırılmaz**; README ve programın yardım metninde yazılı
+  - [x] 5.6 Yalnız bu testleri çalıştır: `pytest -q tests/test_icd_dogrulama.py`; `ruff check .`, `ruff format --check .`
+  - [x] 5.7 Commit (Vision): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 5 — ICD test programları`
 
 **Kabul ölçütleri:**
 - Testler donanımsız geçiyor
@@ -183,22 +183,22 @@ Toplam: 10 görev grubu (0–9), 73 alt görev.
 
 Bu grup kod yazmaz; kabul ölçütü 7.3'teki "görülecekler"dir. Her adımda kullanılan komut ve gerçek çıktı sonuç dokümanına yazılır.
 
-- [ ] 6.0 SITL'de doğrula ve sonucu yaz
-  - [ ] 6.1 Düzen: Autopilot `main` (v1.17.0) ile `make px4_sitl gz_x500`; router `main-sitl.conf` ile; Vision `.venv`. Kullanılan Autopilot ve Vision commit'leri not edilir
-  - [ ] 6.2 Kayıt ayarı (Ö19): pxh'de `param set SDLOG_PROFILE 163`; logger profili açılışta okuduğu için SITL yeniden başlatılır. SITL varsayılanı `SDLOG_MODE = 1` (açılıştan disarm'a kadar kayıt; `init.d-posix/rcS:180`); arm gerekmez
-  - [ ] 6.3 (d) yankı, önce: `gonder` 14601'den TV1 10 Hz, `dinle` 14604'te → kaynak 1/1 `KISI_BRG` geri geliyor (yaklaşık 10 Hz)
-  - [ ] 6.4 (d) yankı, sonra: `gonder --yanki-kapat` → `COMMAND_ACK` kabul; `dinle` kaynak 1/1 `KISI_BRG` görmüyor. `TAKIP_DRM`'nin 10 Hz sürdüğü kısmı m15'tedir (stream henüz yok); sonuçta "m15'e kaldı" diye yazılır
-  - [ ] 6.5 (a) pxh'de `listener debug_array`: `name = KISI_BRG`, `id = 1`, değerler TV1 ile aynı
-  - [ ] 6.6 (e) HEARTBEAT: `gonder --heartbeat-istegi` → `COMMAND_ACK` ret (sonuç kodu yazılır); pxh'de `mavlink stream -u 14580 -s HEARTBEAT -r 5` → `dinle` 14604'te kaynak 1/1 HEARTBEAT ≈ 5 Hz; `mavlink status streams` çıktısı eklenir
-  - [ ] 6.7 (b), (c) ULog: SITL kapatılır; `.venv-tez` içindeki pyulog 1.2.4 ile (`ulog_info`, `ulog2csv -m debug_array`) `debug_array` kayıtları ve sayısı; `gonder`'in yazdığı sayıyla karşılaştırma (kayıp varsa sayısı ve olası nedeni). `.ulg` ve CSV repoya girmez; yalnız sayılar ve kısa alıntı yazılır
-  - [ ] 6.8 D3, uçlar arası iletim: `dinle` 14602'de kaynak 1/191 `KISI_BRG` görünüyor mu (OSD'nin router üzerinden okuması, 2.4). Görünmüyorsa ayar değişikliği denenir ve sonuç yazılır
-  - [ ] 6.9 D3, bir program kapalıyken diğerleri: 14602 ve 14603'te dinleyici yokken / kapatılıp açılırken `gonder` ve 14604'teki `dinle` kesintisiz (en uzun boşluk değeri yazılır)
-  - [ ] 6.10 D3, çıkış süzgeci: 14604'ten izinsiz bir mesaj gönderilir (ör. zararsız bir parametre için `PARAM_SET` ve `SYSTEM_TIME`); PX4 tarafında etkisi yok (parametre değeri değişmedi). Süzgeç v4'te yoksa ya da çalışmıyorsa bu yazılır; kural programlarda kalır (6.6)
-  - [ ] 6.11 D3, router yeniden başlama (6.5 son satır): router durdurulup başlatılır; `dinle` ve `gonder` yeniden başlatılmadan veri akışı geri geliyor
-  - [ ] 6.12 Temizlik: SITL parametre dosyası (`build/px4_sitl_default/rootfs/parameters*.bson`) sıfırlanır (test-writing standardı)
-  - [ ] 6.13 `implementation/01-laptop-sitl-dogrulamasi.md`: düzen, sürümler, commit'ler, (a)–(e) ve D3 maddeleri için komut / görülen / sonuç (geçti, kaldı, m15'e kaldı), karşılaşılan sorunlar
-  - [ ] 6.14 Uyumlu sürüm etiketi (kural 6): kullanılan Autopilot ve Vision commit'leri aynı adlı `tez-*` etiketiyle işaretlenir (ör. `tez-icd-sitl-1`), etiket notuna ICD sürüm 1 yazılır (7.1). **Etiketi açmak ve göndermek repo sorumlusunun onayıyla (S6)**
-  - [ ] 6.15 Commit (çatı): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 6 — laptop SITL doğrulaması`
+- [x] 6.0 SITL'de doğrula ve sonucu yaz
+  - [x] 6.1 Düzen: Autopilot `main` (v1.17.0) ile `make px4_sitl gz_x500`; router `main-sitl.conf` ile; Vision `.venv`. Kullanılan Autopilot ve Vision commit'leri not edilir
+  - [x] 6.2 Kayıt ayarı (Ö19): pxh'de `param set SDLOG_PROFILE 163`; logger profili açılışta okuduğu için SITL yeniden başlatılır. SITL varsayılanı `SDLOG_MODE = 1` (açılıştan disarm'a kadar kayıt; `init.d-posix/rcS:180`); arm gerekmez
+  - [x] 6.3 (d) yankı, önce: `gonder` 14601'den TV1 10 Hz, `dinle` 14604'te → kaynak 1/1 `KISI_BRG` geri geliyor (yaklaşık 10 Hz)
+  - [x] 6.4 (d) yankı, sonra: `gonder --yanki-kapat` → `COMMAND_ACK` kabul; `dinle` kaynak 1/1 `KISI_BRG` görmüyor. `TAKIP_DRM`'nin 10 Hz sürdüğü kısmı m15'tedir (stream henüz yok); sonuçta "m15'e kaldı" diye yazılır
+  - [x] 6.5 (a) pxh'de `listener debug_array`: `name = KISI_BRG`, `id = 1`, değerler TV1 ile aynı
+  - [x] 6.6 (e) HEARTBEAT: `gonder --heartbeat-istegi` → `COMMAND_ACK` ret (sonuç kodu yazılır); pxh'de `mavlink stream -u 14580 -s HEARTBEAT -r 5` → `dinle` 14604'te kaynak 1/1 HEARTBEAT ≈ 5 Hz; `mavlink status streams` çıktısı eklenir
+  - [x] 6.7 (b), (c) ULog: SITL kapatılır; `.venv-tez` içindeki pyulog 1.2.4 ile (`ulog_info`, `ulog2csv -m debug_array`) `debug_array` kayıtları ve sayısı; `gonder`'in yazdığı sayıyla karşılaştırma (kayıp varsa sayısı ve olası nedeni). `.ulg` ve CSV repoya girmez; yalnız sayılar ve kısa alıntı yazılır
+  - [x] 6.8 D3, uçlar arası iletim: `dinle` 14602'de kaynak 1/191 `KISI_BRG` görünüyor mu (OSD'nin router üzerinden okuması, 2.4). Görünmüyorsa ayar değişikliği denenir ve sonuç yazılır
+  - [x] 6.9 D3, bir program kapalıyken diğerleri: 14602 ve 14603'te dinleyici yokken / kapatılıp açılırken `gonder` ve 14604'teki `dinle` kesintisiz (en uzun boşluk değeri yazılır)
+  - [x] 6.10 D3, çıkış süzgeci: 14604'ten izinsiz bir mesaj gönderilir (ör. zararsız bir parametre için `PARAM_SET` ve `SYSTEM_TIME`); PX4 tarafında etkisi yok (parametre değeri değişmedi). Süzgeç v4'te yoksa ya da çalışmıyorsa bu yazılır; kural programlarda kalır (6.6)
+  - [x] 6.11 D3, router yeniden başlama (6.5 son satır): router durdurulup başlatılır; `dinle` ve `gonder` yeniden başlatılmadan veri akışı geri geliyor
+  - [x] 6.12 Temizlik: SITL parametre dosyası (`build/px4_sitl_default/rootfs/parameters*.bson`) sıfırlanır (test-writing standardı)
+  - [x] 6.13 `implementation/01-laptop-sitl-dogrulamasi.md`: düzen, sürümler, commit'ler, (a)–(e) ve D3 maddeleri için komut / görülen / sonuç (geçti, kaldı, m15'e kaldı), karşılaşılan sorunlar
+  - [x] 6.14 Uyumlu sürüm etiketi (kural 6): kullanılan Autopilot ve Vision commit'leri aynı adlı `tez-*` etiketiyle işaretlenir (ör. `tez-icd-sitl-1`), etiket notuna ICD sürüm 1 yazılır (7.1). **Etiketi açmak ve göndermek repo sorumlusunun onayıyla (S6)**
+  - [x] 6.15 Commit (çatı): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 6 — laptop SITL doğrulaması`
 
 **Kabul ölçütleri (7.3 görülecekler):**
 - (a) `debug_array`'de `KISI_BRG`, kimlik 1 ve TV1 değerleri
@@ -219,9 +219,9 @@ Bu grup kod yazmaz; kabul ölçütü 7.3'teki "görülecekler"dir. Her adımda k
 
 Okuyucu git'e ve Pixhawk'a yeni başlayan bir ekip üyesidir: her adım tek iş, komut kopyalanabilir, beklenen çıktı örnekli.
 
-- [ ] 7.0 Ekip üyesinin yalnız deneyeceği paketi hazırla
-  - [ ] 7.1 Kaynak araştırması: Pi 5'te GPIO 14/15 UART'ı, `config.txt` ayarı ve seri konsolun kapatılması (https://www.raspberrypi.com/documentation/computers/configuration.html ve ilgili sayfalar); PX4 Pi rehberi (https://docs.px4.io/v1.17/en/companion_computer/pixhawk_rpi); Holybro Pixhawk 6C TELEM2 pin şeması. Adresler ve sürümler listeye yazılır; bulunamayan bilgi "doğrulanacak" kalır, tahmin kesin gibi yazılmaz
-  - [ ] 7.2 `DOGRULAMA-LISTESI.md` bölümleri; her adımda **Komut**, **Beklenen çıktı**, **Olmazsa ne yapılır**:
+- [x] 7.0 Ekip üyesinin yalnız deneyeceği paketi hazırla
+  - [x] 7.1 Kaynak araştırması: Pi 5'te GPIO 14/15 UART'ı, `config.txt` ayarı ve seri konsolun kapatılması (https://www.raspberrypi.com/documentation/computers/configuration.html ve ilgili sayfalar); PX4 Pi rehberi (https://docs.px4.io/v1.17/en/companion_computer/pixhawk_rpi); Holybro Pixhawk 6C TELEM2 pin şeması. Adresler ve sürümler listeye yazılır; bulunamayan bilgi "doğrulanacak" kalır, tahmin kesin gibi yazılmaz
+  - [x] 7.2 `DOGRULAMA-LISTESI.md` bölümleri; her adımda **Komut**, **Beklenen çıktı**, **Olmazsa ne yapılır**:
     - Hazırlık ve güvenlik: pervaneler takılı değil; TELEM2 pin 1 (5 V) Pi'ye **bağlanmaz**; Pi kendi beslemesinden; Vision klonunun commit'i yazılır
     - D1: Pi 5 UART ayarı, yeniden başlatma, `/dev/ttyAMA0` (`/dev/serial0`) görünüyor; Pixhawk bağlamadan önce TX–RX köprü kablosuyla 921600 baud geri döngü denemesi
     - D2: TELEM2 pin sırasının Holybro şemasıyla karşılaştırılması (pin 2 → Pi pin 10, pin 3 → Pi pin 8, pin 6 → Pi pin 6); fotoğraf forma eklenir (repoya değil)
@@ -229,10 +229,10 @@ Okuyucu git'e ve Pixhawk'a yeni başlayan bir ekip üyesidir: her adım tek iş,
     - D3 donanım: `kur.sh` ile Trixie'de derleme ve kurulum (çıktıdaki paket sürümleri forma), `systemctl status`, `mavlink-routerd --version`; servisi `kill -9` ile öldürüp kendiliğinden yeniden başladığını görme; `dinle` ile seri hattan PX4 mesajları; `gonder --yanki-kapat` ile TV1 10 Hz, QGC'de (TELEM1/USB) ya da MAVLink konsolunda `listener debug_array`; 30 dakika kesintisiz `dinle` (en uzun boşluk, toplam sayı)
     - D14 Aşama 1: `gonder` durdurulur, `zaman-olc --sure 600`; ortanca / %95 / en büyük ve +0,9 ms'li hat gecikmesi forma
     - Bitiş: ham CSV ve loglar repoya **eklenmez**; yalnız form doldurulur
-  - [ ] 7.3 `SONUC-FORMU.md`: doldurulacak alanlar — tarih, kişi, Pi OS imajı ve çekirdek, Vision commit'i, mavlink-router sürümü ve apt bağımlılık sürümleri, `config.txt` satırları, her adım için geçti/kaldı + not, 30 dk sonuçları, D14 sayıları, karşılaşılan sorunlar. Form PR ile değil, repo sorumlusuna gönderilerek de teslim edilebilir (ekip git'e yeni başlıyor)
-  - [ ] 7.4 Kuru deneme: listedeki her komut laptopta SITL karşılığıyla (seri uç yerine UDP 14540) denenir; yazım ve yol hataları düzeltilir. Denenemeyen (yalnız Pi'ye özgü) adımlar listede işaretlenir
-  - [ ] 7.5 Sade dil ve ad kontrolü (`terimler.md`); `docs/01-ekip-rehberi.md`'de yeni bir iş akışı adımı gerekiyorsa (ör. "doğrulama paketi nasıl alınır") eklenir
-  - [ ] 7.6 Commit (çatı): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 7 — ekip üyesi doğrulama paketi`
+  - [x] 7.3 `SONUC-FORMU.md`: doldurulacak alanlar — tarih, kişi, Pi OS imajı ve çekirdek, Vision commit'i, mavlink-router sürümü ve apt bağımlılık sürümleri, `config.txt` satırları, her adım için geçti/kaldı + not, 30 dk sonuçları, D14 sayıları, karşılaşılan sorunlar. Form PR ile değil, repo sorumlusuna gönderilerek de teslim edilebilir (ekip git'e yeni başlıyor)
+  - [x] 7.4 Kuru deneme: listedeki her komut laptopta SITL karşılığıyla (seri uç yerine UDP 14540) denenir; yazım ve yol hataları düzeltilir. Denenemeyen (yalnız Pi'ye özgü) adımlar listede işaretlenir
+  - [x] 7.5 Sade dil ve ad kontrolü (`terimler.md`); `docs/01-ekip-rehberi.md`'de yeni bir iş akışı adımı gerekiyorsa (ör. "doğrulama paketi nasıl alınır") eklenir
+  - [x] 7.6 Commit (çatı): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 7 — ekip üyesi doğrulama paketi`
 
 **Kabul ölçütleri:**
 - Paket; router ayarı, servis dosyası, test göndericisi, TIMESYNC ölçüm programı (Vision'da), doğrulama listesi ve sonuç formunu (çatıda) içeriyor
@@ -265,18 +265,24 @@ Okuyucu git'e ve Pixhawk'a yeni başlayan bir ekip üyesidir: her adım tek iş,
 **Bağımlılık:** Görev grupları 1–6 (8'in sonuçları gelince 9.5 yinelenir)
 
 - [ ] 9.0 Testleri gözden geçir ve spec'i kapat
-  - [ ] 9.1 Görev grupları 2, 4, 5'teki testleri gözden geçir (toplam en fazla 20); yalnız bu spec'in kritik boşlukları için **en fazla 4** ek test yaz (ör. TV dosyasındaki her vektörün bir testte kullanıldığının kontrolü)
+  - [x] 9.1 Görev grupları 2, 4, 5'teki testleri gözden geçir (toplam en fazla 20); yalnız bu spec'in kritik boşlukları için **en fazla 4** ek test yaz (ör. TV dosyasındaki her vektörün bir testte kullanıldığının kontrolü)
   - [ ] 9.2 Yalnız bu spec'in testlerini çalıştır: `pytest -q tests/test_icd.py tests/test_mavlink_router_dosyalari.py tests/test_icd_dogrulama.py`; Vision PR'ında CI (3.12 ve 3.13) yeşil
-  - [ ] 9.3 `implementation/03-autopilot-devir-notu.md`: m15'e devredilenler — vektör dosyasının yolu ve kopyalama kuralı (başa ICD sürümü), her TV'nin beklenen `kontrol_sonuc` ve `gecikme_yontem` değeri, GoogleTest'in "paketten karara" kapsamı, D4'ün `TAKIP_DRM` kısmı, D5 ve D11. Not: madde 5'in doğrulaması bu testler geçince tamamlanır
-  - [ ] 9.4 Spec güncellemesi: Bölüm 11'de D3, D4, D14 (Aşama 1) durumu; 7.3 ve 7.4'e sonuç dokümanlarının bağlantısı; mavlink-router sürümünün "Öneri"den "Kesin"e geçtiği; ICD sürümü değişmediği (yalnız içerik değişirse sürüm artar, 7.1)
-  - [ ] 9.5 İlgili maddeler için not listesi (görev değil): m15 (GoogleTest, stream, D4'ün kalanı, D5, D11), m12 (gönderici `vision.icd`'yi kullanır), m16/m23 (HEARTBEAT 5 Hz `extras.txt`, D6, D10, D12, D13, D14 Aşama 2), Bölüm 9 uyarlamaları (özellikle `companion.md`'deki `udp:127.0.0.1:14540` satırı artık router uçlarıyla çelişiyor; repo sorumlusu)
-  - [ ] 9.6 Yol haritası: madde 4'ün işaretlenmesi önerisi (laptop doğrulaması geçtiyse) ve madde 5'in m15'i beklediği notu; `roadmap.md`'yi yalnız repo sorumlusu günceller
-  - [ ] 9.7 Commit (her değişen repoda ayrı): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 9 — test gözden geçirme ve spec kapanışı`
+  - [x] 9.3 `implementation/03-autopilot-devir-notu.md`: m15'e devredilenler — vektör dosyasının yolu ve kopyalama kuralı (başa ICD sürümü), her TV'nin beklenen `kontrol_sonuc` ve `gecikme_yontem` değeri, GoogleTest'in "paketten karara" kapsamı, D4'ün `TAKIP_DRM` kısmı, D5 ve D11. Not: madde 5'in doğrulaması bu testler geçince tamamlanır
+  - [x] 9.4 Spec güncellemesi: Bölüm 11'de D3, D4, D14 (Aşama 1) durumu; 7.3 ve 7.4'e sonuç dokümanlarının bağlantısı; mavlink-router sürümünün "Öneri"den "Kesin"e geçtiği; ICD sürümü değişmediği (yalnız içerik değişirse sürüm artar, 7.1)
+  - [x] 9.5 İlgili maddeler için not listesi (görev değil): m15 (GoogleTest, stream, D4'ün kalanı, D5, D11), m12 (gönderici `vision.icd`'yi kullanır), m16/m23 (HEARTBEAT 5 Hz `extras.txt`, D6, D10, D12, D13, D14 Aşama 2), Bölüm 9 uyarlamaları (özellikle `companion.md`'deki `udp:127.0.0.1:14540` satırı artık router uçlarıyla çelişiyor; repo sorumlusu)
+  - [x] 9.6 Yol haritası: madde 4'ün işaretlenmesi önerisi (laptop doğrulaması geçtiyse) ve madde 5'in m15'i beklediği notu; `roadmap.md`'yi yalnız repo sorumlusu günceller
+  - [x] 9.7 Commit (her değişen repoda ayrı): `2026-12-08-m04-m05-pi-pixhawk-icd: Görev grubu 9 — test gözden geçirme ve spec kapanışı`
 
 **Kabul ölçütleri:**
 - Bu spec'in Vision testleri geçiyor; en fazla 4 ek test
 - Autopilot devir notu m15'in GoogleTest'i yazması için yeterli (her TV'nin beklenen kodu var)
 - Spec, `implementation/` sonuçlarıyla tutarlı; açık kalan her D maddesinin hangi maddede kapanacağı yazılı
+
+## Uygulama durumu (2026-12-13)
+
+- **Bitti:** Görev grupları 0–7 ve 9 (9.2 hariç). Commit'ler her repoda `ozellik/m04-m05-pi-pixhawk-icd` dalında; hiçbir şey gönderilmedi (push yok).
+- **Bekliyor:** Görev grubu 8 (ekip üyesinin sonuç formu) · 9.2 (CI: PR'lar açılınca) · `tez-icd-sitl-1` etiketlerinin gönderilmesi (S6) · `tech-stack.md` satırının onayı (S4).
+- Sonuçlar: `implementation/01-laptop-sitl-dogrulamasi.md`, `implementation/03-autopilot-devir-notu.md`.
 
 ## Uygulama sırası
 
