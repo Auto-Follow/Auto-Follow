@@ -479,6 +479,7 @@ Aylar sonra "1. uçuşta hangi kod vardı?" diye sorulduğunda cevap `tez-ucus-1
 | Simülasyon | `cd Autopilot && make px4_sitl gz_x500` | |
 | Raspberry Pi'ye kod kurmak | Pi'ye **sadece Vision** indirilir (`Vision/README.md`) | Pi çatı repoyu hiç görmez. Bu yüzden Kural 8 önemli. |
 | GitHub kontrolleri | Her repo kendi kontrolünü çalıştırır | Kontroller sadece o repoyu görür. |
+| Pi ↔ Pixhawk kablo bağlantısı (mavlink-router) | Pi'de `bash Vision/pi/mavlink-router/kur.sh`; ayrıntı `Vision/pi/mavlink-router/README.md` | Kablo ve Pixhawk ayarlarını adım adım deneme listesi: `agent-os/specs/2026-12-08-m04-m05-pi-pixhawk-icd/ekip-dogrulama/` |
 
 ---
 
@@ -544,6 +545,11 @@ Tüm görevler: [issue listesi](https://github.com/Auto-Follow/Auto-Follow/issue
 - [ ] **Ekip:** yol haritasından kendisine verilen maddeyi `/agent-os:shape-spec` ile başlatır (bkz. [9.6](#96-numaralandırma-her-iş-bir-yol-haritası-maddesine-bağlı), [10](#10-örnek-işler)).
 - [ ] Pixhawk 6C'de yer açmak (kullanılmayan PX4 modüllerini kapatan özel kart ayarı); ilk PX4 modülünden önce
 - [ ] Bu rehberin ekip ile birlikte gözden geçirilmesi
+
+### 2026-12-13: Pi ↔ Pixhawk doğrulama paketi hazır (m04-m05)
+- Pi'deki programlar Pixhawk ile artık **mavlink-router v4** üzerinden konuşur. Router kablonun tek sahibidir ve mesajları programlara dağıtır. Sürüm `02-ortak-yazilim-surumleri.md`'de.
+- Laptopta (Gazebo SITL) denendi, geçti: [`implementation/01-laptop-sitl-dogrulamasi.md`](../agent-os/specs/2026-12-08-m04-m05-pi-pixhawk-icd/implementation/01-laptop-sitl-dogrulamasi.md).
+- **Raspberry Pi 5 ve Pixhawk 6C'si olan ekip üyesi:** [`ekip-dogrulama/DOGRULAMA-LISTESI.md`](../agent-os/specs/2026-12-08-m04-m05-pi-pixhawk-icd/ekip-dogrulama/DOGRULAMA-LISTESI.md)'yi sırayla uygular, [`SONUC-FORMU.md`](../agent-os/specs/2026-12-08-m04-m05-pi-pixhawk-icd/ekip-dogrulama/SONUC-FORMU.md)'yi doldurup repo sorumlusuna gönderir. Kod yazmak gerekmez; yaklaşık 1,5 saat sürer.
 
 ### 2026-12-12: `docs/` klasörü gruplandı, MAVLink bilgilendirme dokümanı eklendi
 - `docs/` kökünde yalnız ekibin günlük kullandığı iki doküman kaldı: `01-ekip-rehberi.md` ve `02-ortak-yazilim-surumleri.md` (yerleri değişmedi, eski bağlantılar çalışır).
