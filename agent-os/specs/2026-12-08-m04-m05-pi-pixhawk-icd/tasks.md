@@ -293,14 +293,16 @@ Okuyucu git'e ve Pixhawk'a yeni başlayan bir ekip üyesidir: her adım tek iş,
 | 7 | 9 Kapanış | Vision, çatı | 1–6'ya bağlı |
 | 8 | 8 Ekip sonuçları | çatı (+ sürüm dosyaları) | Ekip üyesinin formuna bağlı; gelince 9.4 yinelenir |
 
-## Repo sorumlusuna sorulacaklar
+## Repo sorumlusunun kararları (2026-12-13)
 
-| # | Soru | İlgili görev |
+Repo sorumlusu S1–S7 önerilerinin hepsini onayladı.
+
+| # | Karar | İlgili görev |
 |---|---|---|
-| S1 | ICD sabitleri ve paketleme/çözümleme `Vision/src/vision/icd.py` olarak bu spec'te mi yazılsın (test vektörleri ve test programları için gerekli), yoksa m12'ye mi kalsın? Öneri: burada, m12 kullanır | 2 |
-| S2 | Doğrulama listesi ve sonuç formu çatıda (`ekip-dogrulama/`) mı, Vision'da (`pi/mavlink-router/`) mı dursun? Öneri: çatı; Vision README'si yalnız kurulumu anlatır | 7 |
-| S3 | mavlink-router sistem servisi mi, kullanıcı servisi mi? Vision'daki diğer servisler kullanıcı servisi; kullanıcı servisi oturum açılmadan başlamaz. Öneri: sistem servisi | 4 |
-| S4 | Kural 4 "aynı PR" der, ama dosyalar üç repoda: üç PR birbirine bağlantılı açılıp birlikte birleştirilsin mi? `tech-stack.md`'yi (ürün planı) bu PR'da kim değiştirsin? | 3 |
-| S5 | Ekip üyesinin bench Pixhawk'ında Bölüm 1.2 parametrelerini yalnız deneme için ayarlaması uygun mu (kalıcı uygulama m16/m23)? | 7 |
-| S6 | Laptop SITL doğrulaması için `tez-*` etiketi (ör. `tez-icd-sitl-1`) açılsın mı, adı ne olsun? | 6 |
-| S7 | Autopilot GoogleTest'in m15'te yazılması (yukarıdaki gerekçe) ve madde 5'in m15 testleri geçince işaretlenmesi onaylanıyor mu? | 9 |
+| S1 | ICD sabitleri ve paketleme/çözümleme bu spec'te `Vision/src/vision/icd.py` olarak yazılır; m12 kullanır | 2 |
+| S2 | Doğrulama listesi ve sonuç formu çatıda (`ekip-dogrulama/`); Vision README'si yalnız kurulumu anlatır | 7 |
+| S3 | mavlink-router **sistem servisi**dir (Pi açılınca oturum açılmadan başlar) | 4 |
+| S4 | Her repoda bir PR, açıklamalarında birbirine bağlantı; üçü birlikte birleştirilir. `tech-stack.md` değişikliği çatı PR'ında hazırlanır, onayı repo sorumlusundadır | 3 |
+| S5 | Ekip üyesi Bölüm 1.2 parametrelerini yalnız deneme için ayarlar; listede eski değerlere dönme adımı olur | 7 |
+| S6 | Laptop SITL doğrulaması için iki repoda `tez-icd-sitl-1` etiketi açılır (göndermek repo sorumlusunun onayıyla) | 6 |
+| S7 | Autopilot GoogleTest m15'te yazılır; madde 5 m15 testleri geçince işaretlenir | 9 |
