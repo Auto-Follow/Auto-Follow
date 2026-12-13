@@ -93,6 +93,7 @@ Son güncelleme: 2026-10-24
 |---|---|---|
 | Protokol kısıtı | MAVLink kilitli submodule; yeni mesaj veya dialect eklenmez, yalnızca PX4 v1.17.0'ın desteklediği mesajlar kullanılır | Kesin (kısıt) |
 | MAVLink kütüphanesi (Python) | pymavlink 2.4.50 | Kesin |
+| Pi'de MAVLink dağıtıcısı | mavlink-router **v4** (`42529d55b6`), kaynaktan derleme; Pi'de systemd sistem servisi, SITL'de aynı sürüm (ICD spec'i Ö17, S3) | Kesin |
 | Pi ↔ Pixhawk haberleşme yöntemi ve fiziksel bağlantı | Mevcut standart Pi'nin Pixhawk TELEM2'ye seri hatla bağlanmasını öngörür; yöntem ve format seçimiyle birlikte teyit edilecek | Karar bekliyor |
 | Mesaj seti ve veri formatı | Seçilmedi | Karar bekliyor |
 | Arayüz tanımı (ICD): hedef vektörü, frame, birimler, frekans, zaman damgası, geçersiz veri davranışı | Çatı repoda `agent-os/specs/` altında tanımlanacak | Karar bekliyor |

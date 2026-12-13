@@ -20,6 +20,7 @@ Son güncelleme: 5 Aralık 2026
 | **Pixhawk derleyicisi** | arm-none-eabi-gcc **13.2.1** | PX4 kurulum script'i kurar. |
 | **Python** | **3.12** | Ubuntu 24.04 ile gelir. |
 | **Vision Python paketleri** | NumPy 2.4.6 · OpenCV 5.0.0.93 · pymavlink 2.4.50 · pyserial 3.5 · PyYAML 6.0.3 | Vision reposundaki `requirements/laptop.txt` ile kurulur, elle kurma. |
+| **mavlink-router** | **v4** | Pi'deki programlar PX4 ile bunun üzerinden konuşur; SITL'de de aynısı kullanılır. Kaynaktan derlenir; komutlar `Autopilot/tez/env/VERSIONS.md` → "mavlink-router". |
 | **Agent OS** | **v2.1.1**, profiller **`auto-follow`** + **`auto-follow-repo`** | v3 **kullanılmıyor**. Resmi kurulum komutunu değil, çatı repodaki `./kurulum.sh` script'ini kullan (bkz. `01-ekip-rehberi.md`). |
 
 ## 2. Raspberry Pi 5 — mutlaka aynı olmalı
@@ -31,6 +32,7 @@ Son güncelleme: 5 Aralık 2026
 | **Python** | **3.13** (Trixie ile gelir: 3.13.5) | Laptoptaki 3.12'den farklı; Vision kodu ikisinde de çalışacak şekilde yazılır. |
 | Çekirdek | **6.18.65** (imajla gelir) | `apt-mark hold` ile dondurulur: Hailo sürücüsü bu çekirdeğe kurulu. `sudo apt full-upgrade` **yapma**. |
 | **Vision Python paketleri** | NumPy 2.4.6 · OpenCV (headless) 5.0.0.93 · pymavlink 2.4.50 · pyserial 3.5 · PyYAML 6.0.3 | Vision reposundaki `requirements/pi.txt` ile, repo içindeki `.venv`'e kurulur. Sistemde apt'den gelen NumPy 2.2.4 ve OpenCV 4.10 da vardır; Vision kodu **her zaman venv ile** çalıştırılır, böylece pip sürümleri kullanılır. |
+| **mavlink-router** | **v4** (laptoptakiyle aynı) | Kablodan gelen MAVLink mesajlarını Pi'deki programlara dağıtır. Vision'daki `pi/mavlink-router/kur.sh` ile kaynaktan derlenip servis olarak kurulur. |
 | Pi kamera kütüphanesi | picamera2 0.3.39-1 · rpicam-apps 1.15.0 | İmajla gelir (apt; pip ile değil). |
 | **Hailo yazılımı** | **hailo-all 5.1.1** — HailoRT, sürücü ve firmware **4.23.0** · Python API `hailo_platform` 4.23.0 · TAPPAS 5.1.0 | `sudo apt install hailo-all` (Raspberry Pi deposu), sonra `apt-mark hold`. Komutlar: Vision `README.md` → "Raspberry Pi 5". |
 
