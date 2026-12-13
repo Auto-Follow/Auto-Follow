@@ -2,8 +2,8 @@
 
 - **Repo / dal:** çatı repo · `ozellik/m04-m05-pi-pixhawk-icd` · spec klasörü `agent-os/specs/2026-12-08-m04-m05-pi-pixhawk-icd/`
 - **Bu doküman nedir:** Raspberry Pi 5 ile Pixhawk 6C arasındaki her mesajın uyacağı **standart** (ICD = arayüz tanım dokümanı). Kod içermez. Kaynağı `planning/requirements.md`'dir.
-- **Durum:** ICD sürüm **1**, taslak. Bölüm 12'deki "Öneri (onay bekliyor)" maddeleri repo sorumlusu onaylayınca kesinleşir.
-- **Etiketler:** **Karar** = repo sorumlusu seçti · **Karar (öneri kabul)** = önerilen varsayılan kabul edildi · **Varsayım** = m03 (frame ortak spec'i) yazılana kadar geçerli · **Öneri (onay bekliyor) Ö*n*** = bu spec'te ilk kez önerildi · **Açık A*n*** = karar yok · **(doğrulanacak) D*n*** = kaynakta ya da donanımda görülecek.
+- **Durum:** ICD sürüm **1**, taslak. Bölüm 12'deki Ö1–Ö21 önerilerinin hepsi 2026-12-13'te repo sorumlusunca karara bağlandı; metindeki "Karar Ö*n*" etiketleri bunu gösterir.
+- **Etiketler:** **Karar** = repo sorumlusu seçti · **Karar (öneri kabul)** = önerilen varsayılan kabul edildi · **Varsayım** = m03 (frame ortak spec'i) yazılana kadar geçerli · **Karar Ö*n*** = bu spec'te önerildi, Bölüm 12'de onaylandı · **Açık A*n*** = karar yok · **(doğrulanacak) D*n*** = kaynakta ya da donanımda görülecek.
 - **Kaynak gösterimi:** `dosya:satır` gösterimleri `Autopilot/` altındaki kilitli PX4 v1.17.0 içindir (`main` dalı). Doküman adresleri `https://docs.px4.io/v1.17/en/` altındadır. Çelişkide kaynak kod geçerlidir.
 - **Eski adlar** (`AF_LOS`, `TEZ_LOS`, `los_*`, `target_*`, `hedef_*` vb.) bu dokümanda yalnızca **değiştirilecek mevcut adlar** olarak geçer (`agent-os/standards/global/terimler.md`).
 
@@ -27,7 +27,7 @@ Pi 5'in görüntüden çıkardığı kişi doğrultusunu Pixhawk 6C'ye, Pixhawk'
 - TELEM2'yi yalnız mavlink-router açar; her Pi programı kendi UDP ucundan bağlanır. Uç ve kimlik tabloları: **Bölüm 2**.
 - SITL'de programlar aynı UDP uçlarını kullanır; yalnız router'ın PX4 tarafındaki ucu değişir.
 
-**3. Pi → PX4: kişi doğrultusu mesajı (Karar (öneri kabul); alan düzeni Öneri Ö2)**
+**3. Pi → PX4: kişi doğrultusu mesajı (Karar (öneri kabul); alan düzeni Karar Ö2)**
 - `DEBUG_FLOAT_ARRAY`, `name = "KISI_BRG"`, `array_id = 1`; işlenen her kare için bir mesaj, kişi yokken de. Alan tablosu: **Bölüm 3**.
 - Kullanılmayan son alanlar 0, "değer yok" yalnız kullanılan alanların içinde NaN (**Karar**).
 
@@ -75,7 +75,7 @@ Pi 5'in görüntüden çıkardığı kişi doğrultusunu Pixhawk 6C'ye, Pixhawk'
 | `SER_TEL2_BAUD` | 921600 | 921600 | `generate_config.py:95` | Karar (öneri kabul). PX4'ün Pi rehberi 57600 der; ICD geçerlidir |
 | `MAV_1_FLOW_CTRL` | 0 (zorla kapalı) | 2 (otomatik) | `module.yaml:171-184` | Karar (öneri kabul); RTS/CTS bağlı değil |
 | `MAV_1_FORWARD` | 0 (kapalı) | kapalı | `module.yaml:113` | Karar (öneri kabul); açılırsa telemetri radyosu dolar |
-| `MAV_1_RATE` | **46080 B/s** | 0 (= baud/20 = 46080) | `module.yaml:83-98`, `mavlink_main.cpp:2203-2205` | **Öneri Ö9**; hesap Bölüm 4.1 |
+| `MAV_1_RATE` | **46080 B/s** | 0 (= baud/20 = 46080) | `module.yaml:83-98`, `mavlink_main.cpp:2203-2205` | **Karar Ö9**; hesap Bölüm 4.1 |
 | `UXRCE_DDS_CFG` | 0 | — | https://docs.px4.io/v1.17/en/companion_computer/pixhawk_rpi; modül kartta derli (`default.px4board:72`) | Koşul: TELEM2'de MAVLink ile aynı anda kullanılamaz |
 | `MAV_PROTO_VER` | 2 (dokunulmaz) | 2 | `mavlink_params.c:58` | Yalnız MAVLink 2; `data[]` bir extension alanıdır (`common.xml:7630-7631`) |
 | `MAV_SYS_ID` / `MAV_COMP_ID` | 1 / 1 (dokunulmaz) | 1 / 1 | `mavlink_params.c:41,50` | Kimlik tablosunun temeli |
@@ -122,7 +122,7 @@ SITL'de fark yalnız router'ın PX4 ucundadır: seri hat yerine PX4 SITL'in Onbo
 6. Pi, PX4'e mod değiştirme komutu göndermez; modları yalnız pilot değiştirir (RC/QGC).
 7. QGC Pi üzerinden bağlanmaz (TELEM1 radyo); görüntü aktarımı analog cihazladır.
 
-### 2.3 UDP uç tablosu (Öneri Ö7)
+### 2.3 UDP uç tablosu (Karar Ö7)
 
 Bütün uçlar `127.0.0.1` üzerindedir; Pi'de ve SITL laptopunda aynıdır.
 
@@ -140,7 +140,7 @@ Bütün uçlar `127.0.0.1` üzerindedir; Pi'de ve SITL laptopunda aynıdır.
 - 146xx aralığı PX4 SITL'in kullandığı portlarla (14030+, 14280+, 14540+, 14580+, 13030+, 13280+, 18570+; `px4-rc.mavlink:4-11`) çakışmaz.
 - SITL bağlantısının veri hızı sınırı 4 000 000 B/s'dir (`px4-rc.mavlink:26`); bant genişliği sınırı SITL'de sınanamaz, m23'te gerçek hatta ölçülür.
 
-### 2.4 Kimlik ve görev tablosu (Öneri Ö7, Ö18)
+### 2.4 Kimlik ve görev tablosu (Karar Ö7, Ö18)
 
 | Program | sysid | compid | HEARTBEAT gönderir mi | TIMESYNC | `SET_MESSAGE_INTERVAL` | Parametre okuma | `KISI_BRG` |
 |---|---|---|---|---|---|---|---|
@@ -151,7 +151,7 @@ Bütün uçlar `127.0.0.1` üzerindedir; Pi'de ve SITL laptopunda aynıdır.
 | bench / hata ayıklama | 1 | 25 (`MAV_COMP_ID_USER1`) | hayır | hayır | hayır | evet | göndermez |
 
 - **sysid 1 zorunludur:** PX4 heartbeat'i yalnız kendi sysid'inden ya da yer istasyonundan gelirse sayar (`mavlink_receiver.cpp:2152-2154`). Tür 18 olan heartbeat "onboard controller" olarak izlenir (`:2167-2169`); 2,5 s gelmezse bayrak düşer (`msg/TelemetryStatus.msg:38`, `mavlink_receiver.cpp:2924`), `COM_OBC_LOSS_T` (5 s) sonunda PX4 uyarı verir (`Commander.cpp:2795-2806, 2863-2869`).
-- Tür 18 heartbeat'ini **yalnız algılama/gönderici** gönderir (**Karar (öneri kabul)**). OSD gönderseydi algılama çökse de PX4 kaybı görmezdi. Bu yüzden OSD ve kayıt programları hiç heartbeat göndermez (**Öneri Ö18**).
+- Tür 18 heartbeat'ini **yalnız algılama/gönderici** gönderir (**Karar (öneri kabul)**). OSD gönderseydi algılama çökse de PX4 kaybı görmezdi. Bu yüzden OSD ve kayıt programları hiç heartbeat göndermez (**Karar Ö18**).
 - Uyarı yalnız en az bir heartbeat görüldükten sonra çalışır (`Commander.cpp:2863`); Pi hiç bağlanmadıysa PX4 uyarmaz. Bu boşluğu `TAKIP_DRM.pi_bagli` alanı kapatır (Bölüm 4.2).
 - Gönderici heartbeat'inde `autopilot = MAV_AUTOPILOT_INVALID`, `system_status` Pi durumunu taşır: başlıyor → `MAV_STATE_BOOT`, kamera hazır → `MAV_STATE_STANDBY`, algılama çalışıyor → `MAV_STATE_ACTIVE`, hata → `MAV_STATE_CRITICAL` (**Karar (koşullu)**: Pi durumu; aynı bilgi `KISI_BRG.pi_durum` alanında da var).
 - Her Pi programı yalnız **kaynağı sysid 1 / compid 1** olan mesajları PX4 verisi sayar. Router, bir programın gönderdiği yayın türü mesajı (ör. `KISI_BRG`, TIMESYNC) öbür program uçlarına da iletebilir; OSD `KISI_BRG`'yi (kaynak 1/191) kutu ve güven bilgisi için bu yoldan okuyabilir **(doğrulanacak) D3**.
@@ -169,7 +169,7 @@ Bütün uçlar `127.0.0.1` üzerindedir; Pi'de ve SITL laptopunda aynıdır.
 | `time_usec` | Çekim zamanı, PX4 saatiyle [µs]; saat eşlenmediyse 0 | PX4 bu alanı atar, varış anını yazar (`:2822`); yalnız Pi tarafı kayıt için (**Karar Ö21**, 2026-12-13) |
 | Frekans | İşlenen kare başına bir mesaj; istenen 10–30 Hz | Gerçek değer m23'te ölçülür **(doğrulanacak) D10** |
 
-### 3.2 `data[]` alan tablosu (Öneri Ö2–Ö6)
+### 3.2 `data[]` alan tablosu (Karar Ö2–Ö6)
 
 "Tam sayı" yazan alanlar float32 olarak taşınır ve en yakın tam sayıya yuvarlanarak okunur. float32 tam sayıları yalnız 16 777 216'ya (2²⁴) kadar hatasız taşır; aralıklar buna göre seçildi.
 
@@ -199,10 +199,10 @@ Bütün uçlar `127.0.0.1` üzerindedir; Pi'de ve SITL laptopunda aynıdır.
 
 **Tanımlar**
 - **Bearing (Karar (öneri kabul)):** m10'un `pikselden_govde_dogrultusu` çıktısı; montaj açısı Pi'de uygulanmış, attitude kullanılmamış, normu 1. Piksel sapması gönderilmez.
-- **Çekim zamanının bölünmesi (Öneri Ö3):** PX4 saati açılıştan beri geçen mikrosaniyedir; tek float32'ye sığmaz (16,7 s'den sonra µs hassasiyeti kaybolur). İki alana bölünce iki parça da 2²⁴'ün altında kalır ve hatasız taşınır.
+- **Çekim zamanının bölünmesi (Karar Ö3, 2026-12-13):** PX4 saati açılıştan beri geçen mikrosaniyedir; tek float32'ye sığmaz (16,7 s'den sonra µs hassasiyeti kaybolur). İki alana bölünce iki parça da 2²⁴'ün altında kalır ve hatasız taşınır.
 - **Ara zaman damgaları (Karar):** çekim t0, algılama bitti t1 = t0 + `algilama_ms`, gönderim t2 = t0 + `yas_ms`.
 - **Tilt (Karar, 2026-12-08):** Açı **derece** olarak gönderilir (radyan değil): body FRD y ekseni etrafında, **pozitif = optik eksen yukarı, aşağı eğik kamera negatif**. Örnek: 35° aşağı = −35,0. Vision kamera profilindeki `montaj.pitch` bugün radyandır; Vision tarafı dereceye geçirilir (Bölüm 9, uyarlanacaklar). Kaynak (Vision `origin/ozellik/m10-piksel-body-frame`: `config/kamera/sitl.yaml`, `src/vision/kamera_modeli.py:173-174`). Roll ve yaw montajı gönderilmez (**Karar**: yalnız tilt). PX4 açıyı log ve kontrol için alır; bearing yine Pi'de düzeltilmiş gelir.
-- **Kutu (Öneri Ö6):** OpenCV piksel kuralı; orijin görüntünün **sol üst** köşesi, u sağa, v aşağı. (`u0`, `v0`) kutunun sol üst, (`u1`, `v1`) sağ alt köşesi. Değer = piksel / kamera profilindeki tam kare boyutu (u için genişlik, v için yükseklik), 0–1'e kırpılır; `u0 < u1`, `v0 < v1`. PX4 kutu ve güveni yalnız loglar, doğrulamaz; Vision göndermeden önce doğrular.
+- **Kutu (Karar Ö6):** OpenCV piksel kuralı; orijin görüntünün **sol üst** köşesi, u sağa, v aşağı. (`u0`, `v0`) kutunun sol üst, (`u1`, `v1`) sağ alt köşesi. Değer = piksel / kamera profilindeki tam kare boyutu (u için genişlik, v için yükseklik), 0–1'e kırpılır; `u0 < u1`, `v0 < v1`. PX4 kutu ve güveni yalnız loglar, doğrulamaz; Vision göndermeden önce doğrular.
 - **Alan sırası (Karar):** her zaman dolu alanlar başta (0–10), "değer yok" olabilenler sonra, ileride kullanılacak yuva en sonda.
 
 ### 3.3 Paket boyutu
@@ -262,7 +262,7 @@ Onboard modunun varsayılan hızları `src/modules/mavlink/mavlink_main.cpp:1474
 | `WIND_COV` (231), `SERVO_OUTPUT_RAW` (36), `ATTITUDE_TARGET` (83), `ALTITUDE` (141), `NAV_CONTROLLER_OUTPUT` (62) | 10 Hz | 2 320 |
 | `DEBUG` (254), `DEBUG_VECT` (250), `NAMED_VALUE_FLOAT` (251) | 10 Hz | ≤ 930 |
 
-**Bant genişliği ve `MAV_1_RATE` (Öneri Ö9)**
+**Bant genişliği ve `MAV_1_RATE` (Karar Ö9)**
 
 | Durum | Yük (B/s) | 46 080 B/s'ye oranı |
 |---|---|---|
@@ -273,7 +273,7 @@ Onboard modunun varsayılan hızları `src/modules/mavlink/mavlink_main.cpp:1474
 - Öneri: `MAV_1_RATE = 46080` (hattın yarısı; bugünkü varsayılanın açık yazılmış hâli). Gerekçe: (1) Pi isteklerini göndermeden önce ya da PX4 uçuşta yeniden başlarsa varsayılan akışlar da sınıra sığar, PX4 hiçbir akışı seyreltmez; (2) ICD akışları sınırın beşte birinden az yer tutar, yeni alan ya da akış için pay kalır; (3) değer açık yazılınca baud değişse de kendiliğinden kaymaz.
 - Sınır aşılırsa PX4 mesajları bekletmez; sabit hızlı olanlar dışındaki bütün akışları aynı oranda seyreltir (`mavlink_main.cpp:1283-1352`; akış kontrolü kapalıyken çarpan 1'i geçmez, `:1313-1315`).
 
-**HEARTBEAT 5 Hz: karar aynı, yöntem değişti (Öneri Ö10)**
+**HEARTBEAT 5 Hz: karar aynı, yöntem değişti (Karar Ö10)**
 
 - Kararda HEARTBEAT'in Pi'den `SET_MESSAGE_INTERVAL` ile 5 Hz'e çıkarılması vardı. **v1.17.0 bunu reddeder:** `set_message_interval` HEARTBEAT için doğrudan hata döner (`mavlink_receiver.cpp:2247-2249`).
 - Önerilen yöntem: hız PX4 tarafında açılışta `mavlink stream` komutuyla verilir (`mavlink_main.cpp:3231, 3319-3324`; ada göre arar, `:1155-1175`). Gerçek kartta SD karttaki `etc/extras.txt` bu iş için uygundur: MAVLink başladıktan sonra çalışır (`ROMFS/px4fmu_common/init.d/rcS:25, 506-508, 598-603`) ve kilitli dosya değişmez. SITL'de aynı komut `tez/` altındaki başlatma adımından verilir. Uygulama m16/m23; SITL'de ve kartta **(doğrulanacak) D4, D12**.
@@ -284,7 +284,7 @@ Onboard modunun varsayılan hızları `src/modules/mavlink/mavlink_main.cpp:1474
 - Aralık < 0 akışı siler, > 0 hızı ayarlar, 0 profil varsayılanına döndürür (`mavlink_receiver.cpp:2267-2277`, `mavlink_main.cpp:1155-1195`).
 - Kalıcı değildir; PX4 her açılışta profil varsayılanlarını yeniden kurar (`mavlink_main.cpp:2296`). Pi, PX4 yeniden başlayınca istekleri tekrarlar (Bölüm 6.5).
 
-### 4.2 Takip durumu mesajı `TAKIP_DRM` (Karar; alan düzeni Öneri Ö12)
+### 4.2 Takip durumu mesajı `TAKIP_DRM` (Karar; alan düzeni Karar Ö12)
 
 | Alan | Değer |
 |---|---|
@@ -346,7 +346,7 @@ Onboard modunun varsayılan hızları `src/modules/mavlink/mavlink_main.cpp:1474
 | 10 | ICD sürümü uyuşmuyor | ret | yeni |
 | 11 | `durum = 2`: Pi veriyi geçersiz bildirdi | ret | yeni |
 
-### 4.3 Yankı ve aynı mesaj kimliği sorunu: çözüm (Öneri Ö11)
+### 4.3 Yankı ve aynı mesaj kimliği sorunu: çözüm (Karar Ö11)
 
 **Sorun.** Onboard modu `DEBUG_FLOAT_ARRAY`'i 10 Hz yayınlar (`mavlink_main.cpp:1532`); bu stream `debug_array` konusunu okur (`streams/DEBUG_FLOAT_ARRAY.hpp:58-79`), yani Pi'nin kendi `KISI_BRG` mesajı Pi'ye geri döner. Yeni takip durumu stream'i de aynı MAVLink kimliğini (350) taşır.
 
@@ -427,7 +427,7 @@ sequenceDiagram
 | 1 | PX4 | 10 Hz soru gönderir: `tc1 = 0`, `ts1` = PX4 saati [ns] | `streams/TIMESYNC.hpp:58-67`, `mavlink_main.cpp:1476` |
 | 2 | gönderici | Kaynağı 1/1 ve `tc1 = 0` olan soruya cevap verir: `tc1` = Pi saati [ns], `ts1` = gelen değer | — |
 | 3 | PX4 | Cevaptan kendi kayıtlarını günceller; gidiş-dönüş süresi ULog'da `timesync_status` olarak görülür | `mavlink_timesync.cpp:73-76`; `src/lib/timesync/Timesync.cpp:112-120`; `logged_topics.cpp:168` |
-| 4 | gönderici | Kendi sorusunu gönderir: `tc1 = 0`, `ts1` = Pi saati [ns] (10 Hz, **Öneri Ö13**) | — |
+| 4 | gönderici | Kendi sorusunu gönderir: `tc1 = 0`, `ts1` = Pi saati [ns] (10 Hz, **Karar Ö13**) | — |
 | 5 | PX4 | Soruya cevap verir: `tc1` = PX4 saati [ns], `ts1` = gelen değer | `mavlink_timesync.cpp:62-71` |
 | 6 | gönderici | Cevabı alır (`ts1` kendi gönderdiği değerse): gidiş-dönüş = alış anı − `ts1`; **saat farkı = `tc1` + gidiş-dönüş / 2 − alış anı** | — |
 
@@ -435,11 +435,12 @@ sequenceDiagram
 - PX4'ün sorularına yalnız gönderici cevap verir (Kural 3). Diğer programlar TIMESYNC'i yok sayar.
 - PX4, `KISI_BRG` içindeki zamanı kendi saatine çevirmez; çeviri Pi'dedir (PX4 mesajın `time_usec` alanını atar, `mavlink_receiver.cpp:2822`).
 
-### 5.3 "Saat eşlendi" ölçütü (Öneri Ö13; sayılar başlangıç değeridir)
+### 5.3 "Saat eşlendi" ölçütü (Karar Ö13, 2026-12-13; sayılar başlangıç değeridir)
 
 `saat_eslendi = 1` olması için hepsi sağlanmalıdır:
 - Gidiş-dönüş süresi 20 ms'yi aşmayan en az 10 cevap alınmış (daha yavaş cevaplar hesaba katılmaz).
-- Saat farkı bu cevapların ortancasıdır; son kabul edilen cevap 5 s'den eski değil.
+- Saat farkı, **son 10 iyi cevabın ortancasıdır (kayan pencere)**; son kabul edilen cevap 5 s'den eski değil.
+- Saat kayması (drift) ayrıca izlenmez. Gerekçe: 10 Hz'te pencere ≈ 1 s'dir; kristal farkından doğan kayma bu sürede ≈ 0,1 ms'yi geçmez, ölçüm hatası (≈ 1 ms) bundan büyüktür. PX4'ün kendi filtresi (`src/lib/timesync/Timesync.cpp`: farkı ve kayma hızını birlikte izleyen üstel yumuşatma, ≈ 500 örnekte oturur) seyrek ölçüm için uygundur; Pi'de ortanca daha basittir, ≈ 1 s'de oturur ve tek tük bozuk cevabı yok sayar. Gecikme telafisi (araç durumunu çekim anına taşımak) ayrı bir konudur ve kapsam dışıdır.
 - PX4 yeniden başlamamış (Bölüm 6.5). Yeniden başlarsa bayrak 0'a düşer ve sayım baştan başlar.
 
 Bayrak 0 iken PX4 mutlak çekim zamanını kullanmaz, yalnız `yas_ms`'i kullanır (**Karar (öneri kabul)**).
@@ -469,8 +470,12 @@ PX4 saati                                            |----->| t3 varış        
 - **Tanım:** uçtan uca gecikme = t4 − t0.
 - **Yöntem 2 (mutlak, `saat_eslendi = 1`):** `gecikme_ms` = t4 − çekim zamanı (ikisi de PX4 saatinde). Hat süresi dahildir.
 - **Yöntem 1 (yaş, yedek):** `gecikme_ms` = (t4 − t3) + `yas_ms`. Hat süresi (birkaç ms) sayılmaz. m15'teki bugünkü hesap budur.
-- **Tutarlılık kontrolü (Öneri Ö13):** iki yöntemin sonucu 100 ms'den fazla ayrışırsa ya da çekim zamanı PX4'ün "şimdi"sinden ilerideyse PX4 yöntem 1'e döner (`gecikme_yontem = 1`). Fark, saat eşlemenin kalitesini gösterir (**Karar**).
+- **Tutarlılık kontrolü (Karar Ö13):** iki yöntemin sonucu 100 ms'den fazla ayrışırsa ya da çekim zamanı PX4'ün "şimdi"sinden ilerideyse PX4 yöntem 1'e döner (`gecikme_yontem = 1`). Fark, saat eşlemenin kalitesini gösterir (**Karar**).
 - PX4 toplam gecikmeyi `TAKIP_DRM` ile Pi'ye geri gönderir (**Karar**); Pi kendi kaydındaki oturum no + sıra no ile eşleştirip hat süresini (t3 − t2) de hesaplayabilir.
+- **Hat gecikmesinin (t2 → t3) ölçümü (Karar Ö3, 2026-12-13), iki aşama:**
+  - **Aşama 1, bu spec'in ekip üyesi paketinde (PX4'e kod gerekmez):** t3 − t2 tek başına saat farkı ile hat gecikmesinin toplamıdır; ikisi ayrılamaz. Bu yüzden ilk ölçüm saat farkı gerektirmeyen yolla yapılır: Pi 5'teki test programı Pixhawk 6C'ye 10 dakika boyunca 10 Hz TIMESYNC sorusu gönderir ve her cevabın gidiş-dönüş süresini kaydeder. Hat gecikmesi ≈ gidiş-dönüş / 2 (router dahil). Rapor: ortanca, %95'lik değer, en büyük. `KISI_BRG` (112 bayt) ile TIMESYNC (30 bayt) arasındaki iletim farkı (82 × 10 bit / 921 600 ≈ 0,9 ms) hesapla eklenir. Sonuç forma yazılır **D14**.
+  - **Aşama 2, m23:** `TAKIP_DRM` PX4'te yazıldıktan sonra her `KISI_BRG` için hat gecikmesi = t3 − (t2 + saat farkı); Aşama 1 ile karşılaştırılır. Sınır: hat ≈ 1–3 ms, saat eşleme hatası ≈ 1 ms; mesaj başına değer kabadır.
+  - Ayrı spec gerekmez.
 - Gecikme telafisi bu sürümde yoktur (kapsam dışı).
 
 ## 6. Davranış kuralları
@@ -492,8 +497,8 @@ PX4 saati                                            |----->| t3 varış        
 ### 6.2 Pi tarafı kuralları
 
 - İşlenen her kare için bir mesaj: kişi varsa `durum = 1`, yoksa `durum = 0`.
-- m10 dönüşümü sonuç vermezse (`None`) ya da karenin yaşı gönderim anında 500 ms'yi geçtiyse `durum = 2` gönderilir; bearing NaN (**Karar (öneri kabul)**: işleme süresi aşımı; 500 ms eşiği **Öneri Ö14**).
-- Son mesajdan beri 0,2 s boyunca işlenmiş kare çıkmadıysa gönderici **karesiz** bir `durum = 2` mesajı gönderir (zaman alanları NaN) ve kare gelene kadar 0,2 s arayla tekrarlar. Böylece PX4 "Pi çalışıyor ama görüntü yok" ile "bağlantı koptu"yu ayırır (**Öneri Ö14**).
+- m10 dönüşümü sonuç vermezse (`None`) ya da karenin yaşı gönderim anında 500 ms'yi geçtiyse `durum = 2` gönderilir; bearing NaN (**Karar (öneri kabul)**: işleme süresi aşımı; 500 ms eşiği **Karar Ö14**).
+- Son mesajdan beri 0,2 s boyunca işlenmiş kare çıkmadıysa gönderici **karesiz** bir `durum = 2` mesajı gönderir (zaman alanları NaN) ve kare gelene kadar 0,2 s arayla tekrarlar. Böylece PX4 "Pi çalışıyor ama görüntü yok" ile "bağlantı koptu"yu ayırır (**Karar Ö14**).
 - `sira_no` her mesajda (karesiz olanlar dahil) 1 artar.
 
 ### 6.3 Mesaj reddetme koşulları (PX4; Karar (öneri kabul))
@@ -513,11 +518,11 @@ Kontroller bu sırayla yapılır; ilk başarısız olan mesajı attırır, neden
 | 9 | Gerçek yaş < 0,5 s | 5 |
 | 10 | Takip modülünün kendi kontrolleri (yerel konum, aşağı bakış açısı, menzil; m15) | 7, 8, 9 |
 
-**Oturum ve sıra kuralı (Karar (öneri kabul); sayısal kural Öneri Ö4)**
+**Oturum ve sıra kuralı (Karar (öneri kabul); sayısal kural Karar Ö4)**
 - `oturum_no` son kabul edilenden farklıysa: Pi yeniden başlamıştır; sıra karşılaştırması yapılmaz, mesaj yeni oturumun ilki sayılır.
 - Aynı oturumda: fark = (yeni `sira_no` − önceki) mod 16 777 216. **1 ≤ fark < 8 388 608 ise ileri** (kabul; fark − 1 kayıp mesaj sayısıdır). Aksi hâlde tekrar ya da geri giden mesajdır, atılır. Bu kural 16 777 215 → 0 dönüşünü de doğru sayar (30 Hz'te ≈ 155 saatte bir).
 - "Önceki", 1–4. kontrolleri geçen son mesajın numarasıdır (m15'teki kural korunur).
-- **Norm toleransı (Karar, 2026-12-08):** m15'teki değer geçerlidir: `AF_NORM_TOL` varsayılanı 0,1 (0,9–1,1 arası kabul), alt sınırı 0,01; m15'te değişiklik gerekmez. İlk öneri olan 1e-3 fazla dar bulundu: Pi vektörü normalize ederek gönderir (float32 hatası ≈ 1e-7), bu kadar sapma beklenmez; gelirse de küçük bir sapma yüzünden mesaj reddedilmesin. Tolerans yalnız bozuk veriyi yakalamak içindir. m15'teki "0,5 s sessizlikten sonra sıra numarasını unut" kuralı oturum numarası geldiği için gereksizdir, kaldırılması önerilir (**Öneri Ö15**; Bölüm 9).
+- **Norm toleransı (Karar, 2026-12-08):** m15'teki değer geçerlidir: `AF_NORM_TOL` varsayılanı 0,1 (0,9–1,1 arası kabul), alt sınırı 0,01; m15'te değişiklik gerekmez. İlk öneri olan 1e-3 fazla dar bulundu: Pi vektörü normalize ederek gönderir (float32 hatası ≈ 1e-7), bu kadar sapma beklenmez; gelirse de küçük bir sapma yüzünden mesaj reddedilmesin. Tolerans yalnız bozuk veriyi yakalamak içindir. m15'teki "0,5 s sessizlikten sonra sıra numarasını unut" kuralı oturum numarası geldiği için gereksizdir, kaldırılması önerilir (**Karar Ö15**; Bölüm 9).
 
 ### 6.4 Açılış sırası (Karar (öneri kabul))
 
@@ -571,7 +576,7 @@ OSD ve kayıt programları sıradan bağımsızdır; veri geldikçe çalışırl
 
 ### 7.2 Ortak test vektörleri (madde 5'in doğrulaması)
 
-Aynı örnek mesajlar iki repoda sınanır: Vision'da pytest (alanlardan pakete ve geri), Autopilot'ta GoogleTest (paketten karara). Vektörlerin asıl kopyası bu spec klasöründe küçük bir metin dosyası olarak durur, alt repolara **kopyalanır**; kopyanın yanına ICD sürümü yazılır (**Öneri Ö20**).
+Aynı örnek mesajlar iki repoda sınanır: Vision'da pytest (alanlardan pakete ve geri), Autopilot'ta GoogleTest (paketten karara). Vektörlerin asıl kopyası bu spec klasöründe küçük bir metin dosyası olarak durur, alt repolara **kopyalanır**; kopyanın yanına ICD sürümü yazılır (**Karar Ö20**).
 
 | Vektör | İçerik | Beklenen |
 |---|---|---|
@@ -597,7 +602,7 @@ Aynı örnek mesajlar iki repoda sınanır: Vision'da pytest (alanlardan pakete 
 - **Düzeltme (Karar Ö19, 2026-12-13):** `debug_array` varsayılan olarak loglanmaz; yalnız `SDLOG_PROFILE`'ın 5. biti (Debug) açıkken loglanır (`src/modules/logger/logged_topics.cpp:289-294, 569-570`; varsayılan 1, `logger/module.yaml:71-104`; SITL 131, `init.d-posix/rcS:182`). Doğrulamada bu bit açılır (SITL'de 163). Uçuşta ham girdinin kaydı `auto_follow_status` üzerinden olur (m15).
 - Sonuçlar bu spec'in `implementation/` klasörüne yazılır; `.ulg` dosyası repoya girmez.
 
-### 7.4 mavlink-router sürümü ve Trixie doğrulaması (Açık → Öneri Ö17)
+### 7.4 mavlink-router sürümü ve Trixie doğrulaması (Açık → Karar Ö17)
 
 - Öneri: mavlink-router **v4** etiketi (projenin son yayını; https://github.com/mavlink-router/mavlink-router/releases), kaynaktan derleme. Kullanılmadan önce etiket ve commit özeti `Autopilot/tez/env/VERSIONS.md`'ye, özeti `docs/02-ortak-yazilim-surumleri.md` ve `agent-os/product/tech-stack.md`'ye aynı PR'da yazılır (kural 4). Laptopta (SITL) ve Pi'de aynı sürüm kullanılır.
 - Pi OS Trixie'de doğrulanacaklar **D3**: derleme ve kurulum; systemd servisi ve otomatik yeniden başlama; seri uç 921600; Bölüm 2.3'teki uçlar; bir program kapalıyken diğerlerinin çalışması; yerel uçlar arası iletim; çıkış süzgeci; en az 30 dakikalık kesintisiz çalışma.
@@ -717,6 +722,7 @@ m03 (frame ortak spec'i) yazılana kadar geçerlidir; m03 yazılınca ICD ona g�
 | D11 | `pi_bagli`'nin `telemetry_status`'tan okunması | m15 |
 | D12 | SD karttaki `etc/extras.txt` ile HEARTBEAT 5 Hz | m23 |
 | D13 | Varsayılan akışların gerçek toplamı (`mavlink status`) | m23 |
+| D14 | Hat gecikmesi: TIMESYNC gidiş-dönüşüyle (Aşama 1), mesaj başına (Aşama 2) | Ekip üyesinin doğrulama paketi (Bölüm 5.4); Aşama 2 m23 |
 
 ## Mevcut koddan yararlanma
 
@@ -754,15 +760,15 @@ m03 (frame ortak spec'i) yazılana kadar geçerlidir; m03 yazılınca ICD ona g�
 - Yeni MAVLink mesajı ya da dialect; mesaj imzalama; ROS 2 / uXRCE-DDS.
 - Pi log dosyası biçimi (m17).
 
-## 12. Onay bekleyen öneriler (tek geçişte onay için)
+## 12. Öneriler ve kararları (onay turu 2026-12-13 kapandı)
 
-Bu tabloda **Karar** yazan satırlar repo sorumlusunca onaylanmıştır; metindeki "Öneri Ö*n*" etiketleri o satırlar için **Karar** olarak okunur. Etiketi olmayan satırlar hâlâ onay bekler.
+Bu tabloda **Karar** yazan satırlar repo sorumlusunca onaylanmıştır; metindeki "Karar Ö*n*" etiketleri o satırlar için **Karar** olarak okunur. Etiketi olmayan satırlar hâlâ onay bekler.
 
 | # | Öneri | Bölüm |
 |---|---|---|
 | Ö1 | ~~Öneri~~ → **Karar (2026-12-12):** Pi → PX4 `KISI_BRG` / `array_id` 1; PX4 → Pi `TAKIP_DRM` / `array_id` 2. Daha genel bir ad (`KISI_ALGI`) ve mesajı bölme seçeneği değerlendirildi, ikisi de seçilmedi: `debug_array` konusunda kuyruk olmadığı için aynı kareye ait iki mesaj birbirini ezebilir; tek mesaj kareyi bölünmeden taşır | 3.1, 4.2 |
 | Ö2 | **Karar (2026-12-12).** `KISI_BRG` alan düzeni: 20 alan, sürüm ilk alanda, `pi_durum` dahil; paket 112 bayt | 3.2 |
-| Ö3 | Mutlak çekim zamanı iki alanda: tam saniye + mikrosaniye kalanı | 3.2 |
+| Ö3 | **Karar (2026-12-13).** Mutlak çekim zamanı iki alanda: tam saniye + mikrosaniye kalanı ; hat gecikmesi iki aşamada ölçülür (Aşama 1 ekip üyesi paketinde TIMESYNC gidiş-dönüşü, Aşama 2 m23) | 3.2, 5.4 |
 | Ö4 | **Karar (2026-12-12).** `sira_no` 0 … 16 777 215, modüler "ileri" kuralı; `oturum_no` 1 … 16 777 215 | 3.2, 6.3 |
 | Ö5 | ~~Tilt: radyan~~ → **Karar (2026-12-08): derece**, aşağı eğik = negatif; Vision tarafı uyarlanır | 3.2 |
 | Ö6 | **Karar (2026-12-12).** Kutu: orijin sol üst; (`u0`, `v0`) sol üst, (`u1`, `v1`) sağ alt; tam kare boyutuna bölünür | 3.2 |
@@ -772,7 +778,7 @@ Bu tabloda **Karar** yazan satırlar repo sorumlusunca onaylanmıştır; metinde
 | Ö10 | **Karar (2026-12-12).** 5 Hz kalır. HEARTBEAT 5 Hz Pi'den istenemiyor (kaynakta reddediliyor): PX4 açılışında `mavlink stream` ile ayarlanır; ayrıca `TAKIP_DRM`'ye `arac_arm` ve `nav_state` eklenir | 4.1 |
 | Ö11 | **Karar (2026-12-12).** Yankı çözümü: ayrı stream + ayrı uORB kaynağı + listede sıra + Onboard profiline 10 Hz + Pi'de `SET_MESSAGE_INTERVAL(350, −1)` ve ad/kimlik süzgeci; üç kilitli mavlink dosyası | 4.3 |
 | Ö12 | **Karar (2026-12-12).** Uçuş modu ve arm bilgisi OSD için zorunludur (`nav_state`, `mod_aktif`, `arac_arm`). `TAKIP_DRM` alan düzeni: 23 alan; `kontrol_sonuc` kodları (10 ve 11 yeni); paket 124 bayt | 4.2 |
-| Ö13 | Zaman eşleme sayıları: Pi sorusu 10 Hz; gidiş-dönüş ≤ 20 ms; en az 10 cevap; 5 s tazelik; 100 ms tutarlılık eşiği | 5.2–5.4 |
+| Ö13 | **Karar (2026-12-13).** Zaman eşleme sayıları: Pi sorusu 10 Hz; gidiş-dönüş ≤ 20 ms; en az 10 cevap; 5 s tazelik; 100 ms tutarlılık eşiği; saat farkı son 10 iyi cevabın ortancası (kayan pencere), kayma ayrıca izlenmez | 5.2–5.4 |
 | Ö14 | **Karar (2026-12-12).** Pi tarafı süreler: yaş > 500 ms → `durum = 2`; 0,2 s karesiz → karesiz `durum = 2` mesajı | 6.2 |
 | Ö15 | **Karar (2026-12-12).** m15 uyarlaması: "sessizlikte sıra unutma" kuralı kaldırılır. ~~Norm toleransı 1e-3~~ → **Karar (2026-12-08): m15'teki 0,1 kalır** | 6.3, 9 |
 | Ö16 | **Karar (2026-12-13).** Yasak listesine `SYSTEM_TIME` ve "listede olmayan her şey" eklenir; router'da çıkış süzgeci | 6.6 |
@@ -782,31 +788,24 @@ Bu tabloda **Karar** yazan satırlar repo sorumlusunca onaylanmıştır; metinde
 | Ö20 | **Karar (2026-12-12).** Test vektörlerinin asıl kopyası bu spec klasöründe; alt repolara kopyalanır | 7.2 |
 | Ö21 | **Karar (2026-12-13).** `KISI_BRG.time_usec` = çekim zamanı (PX4 saati); PX4 kullanmaz, yalnız Pi kaydı için | 3.1 |
 
-### 12.1 Kalınan yer (2026-12-12): açık öneriler ve bekleyen cevaplar
+### 12.1 Onay turunun kapanışı (2026-12-13)
 
-Onay turu burada bırakıldı; bir sonraki oturum bu bölümden devam eder. 2026-12-13'te Ö8, Ö16, Ö19, Ö21 karara bağlandı. Aşağıdaki iki öneri **henüz karar değildir**; ikisi için de repo sorumlusu yeniden açıklama istedi. Her satırda repo sorumlusunun sorusu, verilen açıklama ve beklenen cevap yazılıdır.
+21 önerinin hepsi karara bağlandı. Son tur (2026-12-12 / 13) özeti:
 
-| # | Repo sorumlusunun sorusu / notu | Verilen açıklama (özet) | Beklenen cevap |
-|---|---|---|---|
-| Ö3 | Hat gecikmesi (ms) ölçülmeli; kamera zaman damgası Pi saatiyle eşlenirse hat gecikmesi hesaplanamaz mı? Ayrı spec gerekir mi? | Önerilen yöntem zaten budur. Pi içi süre (t0 → t2, `yas_ms`) ve PX4 içi süre (t3 → t4, `islem_ms`) tek saatle ölçülür; hat gecikmesi (t2 → t3) iki ayrı saate düştüğü için saat farkı (TIMESYNC) bilinmeden ölçülemez. Saat eşlenmişse gecikme = t4 − t0 (hat dahil); eşlenmemişse `yas_ms` + `islem_ms` (hat hariç). Hat gecikmesinin kendisi: PX4 t3'ü `TAKIP_DRM` ile bildirir, Pi kendi kaydındaki t2 ile eşleştirir (Bölüm 5.4). Sınır: hat ≈ 1–3 ms, saat eşleme hatası ≈ 1 ms; hat ancak kabaca ölçülür. Ayrı spec şimdi gerekmez; ölçüm m23'te, kamera zaman damgası D7 | Onay / itiraz |
-| Ö13 | Zaman eşlemede interpolasyon yapıldığını duydum; doğrusu nasıl? | İki ayrı şey: (1) saat kayması (drift) için farkı doğruyla izlemek; 10 Hz sürekli soru ve son birkaç saniyelik pencere ile gerek kalmaz (pencerede kayma < 0,1 ms). (2) Araç durumunu çekim anına interpolasyonla taşımak = gecikme telafisi; bu sürümde kapsam dışı, çekim zamanı alanı bunu ileride mümkün kılar. **Ek öneri:** Bölüm 5.3'e "saat farkı, son 10 iyi cevabın ortancasıdır (kayan pencere)" açıklaması eklenir; bugünkü metin pencereyi tanımlamıyor | Ek öneriyle onay / itiraz |
+- **Ö3:** Repo sorumlusu hat gecikmesinin ölçülmesini istedi. Karar: iki aşama (Bölüm 5.4); Aşama 1 ekip üyesinin paketinde, PX4 kodu gerektirmez.
+- **Ö8:** Fazla akışlar sorun değildir; kapatmak iyileştirmedir (Pi'de ≈ 450 yerine ≈ 130 paket/s). Onaylandı.
+- **Ö13:** "Interpolasyon" sorusu: PX4'ün filtresi kaymayı da izler; Pi'de 10 Hz ölçüm ve ≈ 1 s pencere ile ortanca yeterlidir (Bölüm 5.3). Onaylandı.
+- **Ö16, Ö19, Ö21:** Onaylandı (`time_usec` = çekim zamanı).
 
-**Bu oturumda konuşulan, tabloya girmeyen noktalar**
+**Konuşulan, tabloya girmeyen noktalar**
 
-- **Mesaj frekansı (Bölüm 3.1).** Sabit bir Hz seçilmedi; kural "işlenen kare başına bir mesaj"dır. 10–30 Hz aralığı requirements aşamasındaki öneridir, ölçüme dayanmaz: üst sınır kameranın olağan kare hızı, alt sınır PX4'ün 0,5 s zaman aşımında birkaç mesaj kaybını tolere edebilmesi (10 Hz'te 5 mesaj). Gerçek değer m23'te ölçülür (D10).
-- **HEARTBEAT 5 Hz (Ö10, Karar).** 5 Hz'in bilinen bir sakıncası yoktur (105 B/s; ayar yalnız TELEM2'yi etkiler). `mavlink stream` ile hızın gerçekten değiştiği laptoptaki SITL'de görülecek (D4).
-- **Mesajın bölünmesi / daha genel ad (Ö1, Karar).** Değerlendirildi, seçilmedi; gerekçe Ö1 satırında.
-- **Bilgilendirme dokümanı.** Frame yapısı, mavlink-router ve açılış sırası: `docs/teknik/mavlink-frame-yapisi.md` (PDF'i aynı klasörde).
+- **Mesaj frekansı (Bölüm 3.1).** Sabit bir Hz seçilmedi; kural "işlenen kare başına bir mesaj"dır. 10–30 Hz aralığı ölçüme dayanmaz; gerçek değer m23'te ölçülür (D10).
+- **HEARTBEAT 5 Hz (Ö10).** Bilinen sakıncası yoktur (105 B/s; yalnız TELEM2). SITL'de görülecek (D4).
+- **Bilgilendirme dokümanı.** `docs/teknik/mavlink-frame-yapisi.md` (PDF'i aynı klasörde).
 
-**Doğrulama planındaki değişiklik (Bölüm 7.4 buna göre güncellenecek)**
+**Doğrulama planı (Bölüm 7.4)**
 
-- Repo sorumlusunun elinde şu an Raspberry Pi de Pixhawk da yok. Bölüm 7.4'teki "D3 Pi 3B üzerinde yapılır" kararı (2026-12-08) bu yüzden değişecek.
-- **Laptop kısmı bu spec'in görevidir (Karar, 2026-12-12):** mavlink-router laptopa kurulur ve Gazebo Harmonic SITL ile denenir (D4, Bölüm 7.3; D3'ün donanım gerektirmeyen maddeleri; Ö17'deki etiket ve derleme kontrolü).
-- **Pi kısmını bir ekip üyesi yapar.** Spec ona yalnız denemek kalacak şekilde hazırlanır: hazır router ayar dosyası, systemd servis dosyası, test göndericisi, adım adım doğrulama listesi (komut, beklenen çıktı, olmazsa ne yapılır) ve doldurulacak sonuç formu.
-- **Donanım (2026-12-13):** bu ekip üyesinde Raspberry Pi 5 ve Pixhawk 6C vardır. Gerçek UART doğrulamaları (D1, D2) onun adımlarına girer.
+- Laptop kısmı bu spec'in görevidir: mavlink-router + Gazebo Harmonic SITL.
+- Pi kısmını Raspberry Pi 5 ve Pixhawk 6C'si olan bir ekip üyesi yapar: D1, D2, D3'ün donanım maddeleri ve D14 Aşama 1. Spec ona hazır paket verir (ayar dosyası, servis dosyası, test programları, adım adım liste, sonuç formu).
 
-**Sıradaki adımlar**
-
-1. Ö3 ve Ö13'ün cevabı alınır (donanım bilgisi alındı).
-2. Metindeki "Öneri Ö*n*" etiketleri "Karar"a çevrilir; Bölüm 5.3 ve 7.4 güncellenir.
-3. `/agent-os:create-tasks`: laptop doğrulaması, ekip üyesi için doğrulama paketi, test vektörleri.
+**Sıradaki adım:** `/agent-os:create-tasks`: laptop doğrulaması, ekip üyesi için doğrulama paketi, test vektörleri.
